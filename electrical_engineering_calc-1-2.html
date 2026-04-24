@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحسابات الكهربائية الهندسية — العراق</title>
+<meta name="description" content="برنامج الحسابات الكهربائية الهندسية — ENG. Murtadha Ahmed">
+<meta name="theme-color" content="#0A0A0F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كهربائي هندسي">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='15' fill='%230A0A0F'/><polygon points='58,5 35,52 50,52 42,95 65,45 50,45' fill='%2300BFFF'/></svg>">
+<script>
+// ── Inline Manifest ──
+const _manifest = {
+  name: "الحسابات الكهربائية الهندسية",
+  short_name: "كهربائي هندسي",
+  description: "يشتغل بدون إنترنت — ENG. Murtadha Ahmed",
+  start_url: location.href,
+  scope: "./",
+  display: "standalone",
+  orientation: "portrait",
+  background_color: "#0A0A0F",
+  theme_color: "#0A0A0F",
+  lang: "ar", dir: "rtl",
+  icons: [{
+    src: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="60" fill="#0A0A0F"/><polygon points="295,60 180,275 255,275 215,450 335,235 255,235" fill="#00BFFF"/><polygon points="295,60 180,275 255,275 215,450 335,235 255,235" fill="none" stroke="#FFD700" stroke-width="8" opacity="0.6"/></svg>'),
+    sizes: "512x512", type: "image/svg+xml", purpose: "any maskable"
+  }]
+};
+const _mBlob = new Blob([JSON.stringify(_manifest)], {type:'application/json'});
+const _mURL  = URL.createObjectURL(_mBlob);
+const _mLink = document.createElement('link');
+_mLink.rel = 'manifest'; _mLink.href = _mURL;
+document.currentScript.before(_mLink);
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0A0A0F;
+  --surface: #0f1118;
+  --card:    #141720;
+  --card2:   #0f1118;
+  --border:  #1e2535;
+  --border2: #2a3550;
+  --gold:    #FFD700;
+  --gold2:   #FFE84D;
+  --cyan:    #00BFFF;
+  --green:   #39FF14;
+  --red:     #FF3131;
+  --purple:  #BF5FFF;
+  --text:    #E8F4FF;
+  --muted:   #5a7a99;
+  --muted2:  #3a5070;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  background: var(--bg);
+  font-family: 'Cairo', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 10%, rgba(0,191,255,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 80% 90%, rgba(255,215,0,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(0,191,255,0.03) 0%, transparent 60%),
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(0,191,255,0.04) 60px, rgba(0,191,255,0.04) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0,191,255,0.04) 60px, rgba(0,191,255,0.04) 61px);
+  pointer-events:none;
+  z-index:0;
+}
+
+.app { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:16px; }
+
+/* HEADER */
+.header {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:24px 28px;
+  background: linear-gradient(135deg, rgba(0,191,255,0.08), rgba(255,215,0,0.05));
+  border: 1px solid rgba(0,191,255,0.2);
+  border-radius:18px;
+  margin-bottom:24px;
+  position:relative;
+  overflow:hidden;
+}
+.header::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:2px;
+  background: linear-gradient(90deg, transparent, #00BFFF, #FFD700, #00BFFF, transparent);
+  animation: shimmer 2.5s linear infinite;
+  background-size:200% auto;
+}
+@keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+.header-icon { font-size:2.8rem; filter: drop-shadow(0 0 15px rgba(0,191,255,0.9)) drop-shadow(0 0 30px rgba(255,215,0,0.5)); animation: pulse-bolt 1.8s ease-in-out infinite; }
+@keyframes pulse-bolt {
+  0%,100%{ filter: drop-shadow(0 0 10px rgba(0,191,255,0.8)) drop-shadow(0 0 20px rgba(255,215,0,0.4)); }
+  50%{ filter: drop-shadow(0 0 20px rgba(0,191,255,1)) drop-shadow(0 0 40px rgba(255,215,0,0.7)); }
+}
+.header-text h1 { font-size:1.6rem; font-weight:900; color:#00BFFF; letter-spacing:1px; text-shadow: 0 0 20px rgba(0,191,255,0.5); }
+.header-text p { font-size:0.8rem; color:var(--muted); margin-top:2px; }
+.header-badge {
+  margin-right:auto;
+  padding:6px 14px;
+  background:rgba(255,215,0,0.1);
+  border:1px solid rgba(255,215,0,0.35);
+  border-radius:20px;
+  font-size:0.75rem;
+  color:#FFD700;
+  font-weight:700;
+}
+
+/* TABS */
+.tabs-bar {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  background: var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:8px;
+}
+.tab-btn {
+  flex:1;
+  min-width:140px;
+  padding:12px 8px;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:10px;
+  color:var(--muted);
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  font-size:0.8rem;
+  font-weight:700;
+  transition:all .3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-align:center;
+}
+.tab-btn:hover { color:var(--text); border-color:var(--border2); }
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(0,191,255,0.15), rgba(0,191,255,0.05));
+  border-color:#00BFFF;
+  color:#00BFFF;
+  box-shadow: 0 0 15px rgba(0,191,255,0.25);
+}
+.tab-icon { font-size:1.1rem; }
+
+/* PANELS */
+.panel { display:none; animation:fadeUp .35s ease; }
+.panel.active { display:block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:18px;
+  position:relative;
+  overflow:hidden;
+}
+.card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:2px;
+  background: linear-gradient(90deg, transparent, var(--cyan) 40%, transparent);
+  opacity:.6;
+}
+.card.gold::before { background: linear-gradient(90deg, transparent, var(--gold) 40%, transparent); }
+.card.green::before { background: linear-gradient(90deg, transparent, var(--green) 40%, transparent); }
+.card.red::before { background: linear-gradient(90deg, transparent, var(--red) 40%, transparent); }
+.card.purple::before { background: linear-gradient(90deg, transparent, var(--purple) 40%, transparent); }
+
+.card-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+.card-head h2 { font-size:1.05rem; font-weight:800; color:var(--cyan); }
+.card-head h2.gold { color:var(--gold); }
+.card-head h2.green { color:var(--green); }
+.card-head h2.red { color:var(--red); }
+.card-head h2.purple { color:var(--purple); }
+.card-icon { font-size:1.4rem; }
+
+/* FORM GRID */
+.form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:16px; }
+.form-grid-3 { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
+.field { display:flex; flex-direction:column; gap:5px; }
+label { font-size:0.75rem; color:var(--muted); font-weight:700; letter-spacing:.5px; }
+
+input[type=number], select, input[type=text] {
+  padding:11px 14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  font-size:0.88rem;
+  outline:none;
+  transition:all .25s;
+  direction:ltr;
+  text-align:right;
+}
+input:focus, select:focus {
+  border-color:#00BFFF;
+  box-shadow:0 0 0 3px rgba(0,191,255,0.12);
+  background:rgba(0,191,255,0.04);
+}
+select { cursor:pointer; }
+select option { background:var(--surface); color:var(--text); }
+
+/* BUTTONS */
+.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
+.btn {
+  padding:12px 24px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  font-size:0.9rem;
+  font-weight:800;
+  transition:all .3s;
+  letter-spacing:.5px;
+}
+.btn-cyan {
+  background: linear-gradient(135deg, #00BFFF, #0090cc);
+  color:#0A0A0F;
+  box-shadow:0 4px 15px rgba(0,191,255,0.4);
+}
+.btn-cyan:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(0,191,255,0.6); }
+.btn-gold {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color:#0A0A0F;
+  box-shadow:0 4px 15px rgba(255,215,0,0.4);
+}
+.btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(255,215,0,0.6); }
+.btn-green {
+  background: linear-gradient(135deg, #00e5a0, #00b87d);
+  color:#000;
+  box-shadow:0 4px 15px rgba(0,229,160,0.3);
+}
+.btn-green:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(0,229,160,0.4); }
+.btn-outline {
+  background:transparent;
+  border:1px solid var(--border2);
+  color:var(--muted);
+}
+.btn-outline:hover { border-color:var(--red); color:var(--red); }
+.btn-sm { padding:8px 16px; font-size:0.8rem; }
+
+/* RESULTS */
+.result-box {
+  background: var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin-top:16px;
+}
+.result-box.success { border-color:rgba(57,255,20,0.4);  background:rgba(57,255,20,0.04); }
+.result-box.warning { border-color:rgba(255,215,0,0.4);  background:rgba(255,215,0,0.04); }
+.result-box.danger  { border-color:rgba(255,49,49,0.4);  background:rgba(255,49,49,0.04); }
+
+.result-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:12px; }
+.result-item {
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 12px;
+  text-align:center;
+}
+.result-item.hi  { border-color:#00BFFF; background:rgba(0,191,255,0.07); }
+.result-item.hi2 { border-color:#FFD700; background:rgba(255,215,0,0.06); }
+.result-item.hi3 { border-color:#39FF14; background:rgba(57,255,20,0.06); }
+.result-item.hi4 { border-color:#FF3131; background:rgba(255,49,49,0.06); }
+.result-item.hi5 { border-color:#BF5FFF; background:rgba(191,95,255,0.06); }
+
+.r-label { font-size:0.7rem; color:var(--muted); margin-bottom:4px; font-weight:600; }
+.r-val {
+  font-family:'Rajdhani',sans-serif;
+  font-size:1.5rem;
+  font-weight:700;
+  color:#00BFFF;
+  line-height:1.1;
+}
+.r-val.gold { color:var(--gold); }
+.r-val.green { color:var(--green); }
+.r-val.red { color:var(--red); }
+.r-val.purple { color:var(--purple); }
+.r-unit { font-size:0.7rem; color:var(--muted); margin-top:2px; }
+
+.result-note {
+  font-size:0.78rem;
+  color:var(--muted);
+  line-height:1.8;
+  margin-top:10px;
+  padding:10px;
+  background:rgba(0,0,0,0.2);
+  border-radius:8px;
+}
+.result-note strong { color:var(--gold); }
+.result-note .rec { color:var(--green); font-weight:700; }
+.result-note .warn { color:var(--red); font-weight:700; }
+
+/* TABLE */
+.tbl-wrap { overflow-x:auto; margin-top:12px; border-radius:10px; border:1px solid var(--border); }
+table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+th {
+  background:var(--surface);
+  color:var(--muted);
+  padding:10px 12px;
+  text-align:center;
+  font-weight:700;
+  border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+td {
+  padding:9px 12px;
+  text-align:center;
+  border-bottom:1px solid rgba(26,48,80,0.5);
+  color:var(--text);
+}
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:rgba(0,191,255,0.04); }
+tr.recommended td { background:rgba(57,255,20,0.07); color:#39FF14; font-weight:700; }
+tr.recommended td:first-child::before { content:'✓ '; }
+
+/* APPLIANCE LIST */
+.appliance-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:10px;
+  margin:14px 0;
+}
+.appliance-item {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  transition:all .25s;
+  position:relative;
+}
+.appliance-item:hover { border-color:#00BFFF; }
+.appliance-item.selected { border-color:#FFD700; background:rgba(255,215,0,0.08); }
+.app-icon { font-size:1.5rem; flex-shrink:0; }
+.app-info { flex:1; min-width:0; }
+.app-name { font-size:0.78rem; font-weight:700; color:var(--text); }
+.app-watt { font-size:0.7rem; color:var(--muted); }
+.app-qty {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin-top:4px;
+}
+.app-qty button {
+  width:22px; height:22px;
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:5px;
+  color:var(--text);
+  cursor:pointer;
+  font-size:0.9rem;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+.app-qty button:hover { border-color:var(--cyan); color:var(--cyan); }
+.app-qty-val { font-size:0.8rem; font-weight:700; color:var(--gold); min-width:20px; text-align:center; }
+
+.custom-app-row { display:flex; gap:10px; align-items:flex-end; margin-bottom:12px; }
+.custom-app-row .field { flex:1; }
+
+/* BREAKER */
+.breaker-type-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin-bottom:16px;
+}
+.br-type {
+  background:var(--surface);
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:14px 8px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .25s;
+}
+.br-type:hover { border-color:var(--border2); }
+.br-type.active { border-color:#FFD700; background:rgba(255,215,0,0.08); }
+.br-type-name { font-size:0.9rem; font-weight:800; color:#FFD700; margin-bottom:3px; }
+.br-type-desc { font-size:0.68rem; color:var(--muted); }
+
+/* SECTION TITLE */
+.section-title {
+  font-size:0.7rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted2);
+  font-weight:700;
+  margin-bottom:10px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--border);
+}
+
+/* DIVIDER */
+hr.div { border:none; border-top:1px solid var(--border); margin:18px 0; }
+
+/* INFO PILL */
+.info-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:0.72rem;
+  font-weight:700;
+  margin:3px;
+}
+.ip-cyan  { background:rgba(0,191,255,0.1);  border:1px solid rgba(0,191,255,0.35);  color:#00BFFF; }
+.ip-gold  { background:rgba(255,215,0,0.1);  border:1px solid rgba(255,215,0,0.35);  color:#FFD700; }
+.ip-green { background:rgba(57,255,20,0.1);  border:1px solid rgba(57,255,20,0.35);  color:#39FF14; }
+.ip-red   { background:rgba(255,49,49,0.1);  border:1px solid rgba(255,49,49,0.35);  color:#FF3131; }
+
+/* BUSBAR VIZ */
+.busbar-viz {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:16px 0;
+}
+.busbar-rect {
+  border-radius:4px;
+  background: linear-gradient(180deg, #c8a040, #8b6010);
+  box-shadow: 0 0 20px rgba(200,160,64,0.4);
+  transition: all .5s;
+  min-width:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#000;
+  font-weight:900;
+  font-size:0.75rem;
+}
+
+/* PHASE INDICATOR */
+.phase-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 14px; border-radius:20px; font-size:0.78rem; font-weight:700;
+}
+.ph-1 { background:rgba(0,200,232,0.12); border:1px solid rgba(0,200,232,0.4); color:var(--cyan); }
+.ph-3 { background:rgba(245,166,35,0.12); border:1px solid rgba(245,166,35,0.4); color:var(--gold); }
+
+/* SCROLL */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+@media(max-width:640px){
+  .header { flex-direction:column; text-align:center; }
+  .header-badge { margin-right:0; }
+  .tab-btn { min-width:100px; font-size:0.72rem; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-icon">⚡</div>
+  <div class="header-text">
+    <h1>الحسابات الكهربائية الهندسية</h1>
+    <p>مواصفات هندسية معتمدة — مناسب لأجواء العراق | IEC 60364 · BS 7671</p>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px;margin-right:auto">
+    <span style="font-size:0.8rem;font-weight:800;color:var(--gold);letter-spacing:1px;">ENG. Murtadha Ahmed</span>
+    <div class="header-badge">🇮🇶 النظام العراقي 380/220V</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="goTab('cable')"><span class="tab-icon">🔌</span>حجم الكيبل</button>
+  <button class="tab-btn" onclick="goTab('current')"><span class="tab-icon">⚡</span>التيار والأحمال</button>
+  <button class="tab-btn" onclick="goTab('busbar')"><span class="tab-icon">📏</span>الباز بار</button>
+  <button class="tab-btn" onclick="goTab('breaker')"><span class="tab-icon">🔲</span>القواطع</button>
+</div>
+
+<!-- =================== TAB 1: CABLE =================== -->
+<div id="tab-cable" class="panel active">
+
+  <div class="card gold">
+    <div class="card-head"><span class="card-icon">🔌</span><h2 class="gold">حساب حجم الكيبل — Ducab / BICC</h2></div>
+
+    <p class="section-title">١ — تحديد الحمل</p>
+    <div class="form-grid">
+      <div class="field">
+        <label>نوع إدخال الحمل</label>
+        <select id="c-load-type" onchange="toggleCableLoad()">
+          <option value="current">تيار مباشر (A)</option>
+          <option value="kw">قدرة حقيقية (kW)</option>
+          <option value="kva">قدرة ظاهرية (kVA)</option>
+          <option value="appliance">من قائمة الأجهزة</option>
+        </select>
+      </div>
+      <div class="field" id="c-amp-f">
+        <label>التيار (أمبير)</label>
+        <input type="number" id="c-amp" placeholder="مثال: 100" min="0" step="0.1">
+      </div>
+      <div class="field" id="c-kw-f" style="display:none">
+        <label>القدرة الحقيقية (kW)</label>
+        <input type="number" id="c-load-kw" placeholder="مثال: 50" min="0" step="0.1">
+      </div>
+      <div class="field" id="c-kva-f" style="display:none">
+        <label>القدرة الظاهرية (kVA)</label>
+        <input type="number" id="c-load-kva" placeholder="مثال: 60" min="0" step="0.1">
+      </div>
+      <div class="field" id="c-pf-f">
+        <label>معامل القدرة (Cos φ)</label>
+        <input type="number" id="c-pf" value="0.85" min="0.1" max="1" step="0.01">
+      </div>
+    </div>
+
+    <p class="section-title">٢ — مواصفات الكيبل والتمديد</p>
+    <div class="form-grid">
+      <div class="field">
+        <label>نظام الكهرباء</label>
+        <select id="c-phase" onchange="updateCableVolt()">
+          <option value="1">أحادي الطور — 220V</option>
+          <option value="3" selected>ثلاثي الطور — 380V</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>الفولتية (V) — يدوي</label>
+        <input type="number" id="c-volt" value="380" min="100" step="1">
+      </div>
+      <div class="field">
+        <label>طول الكيبل (متر)</label>
+        <input type="number" id="c-length" placeholder="مثال: 100" min="1">
+      </div>
+      <div class="field">
+        <label>المادة</label>
+        <select id="c-material">
+          <option value="cu">نحاس (Copper)</option>
+          <option value="al">ألومنيوم (Aluminium)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>نوع العازل</label>
+        <select id="c-insul">
+          <option value="pvc">PVC — 600/1000V</option>
+          <option value="xlpe">XLPE — 600/1000V (BS 5467)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>عدد الأسلاك (Cores)</label>
+        <select id="c-cores">
+          <option value="1">Single Core — 1 سلك</option>
+          <option value="2">Two Core — 2 سلك</option>
+          <option value="3" selected>Three Core — 3 سلك</option>
+          <option value="4">Four Core — 4 سلك</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>نوع الكيبل</label>
+        <select id="c-armour">
+          <option value="armoured">مدرّع (Armoured SWA)</option>
+          <option value="unarmoured">غير مدرّع (Unarmoured)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>طريقة التمديد</label>
+        <select id="c-install">
+          <option value="ground">مدفون مباشرة (Direct in Ground)</option>
+          <option value="duct">داخل قناة / أنبوب (Single Way Ducts)</option>
+          <option value="air">في الهواء (Installed in Air)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>هبوط الجهد المسموح (%)</label>
+        <input type="number" id="c-vdrop-pct" value="3" min="1" max="10" step="0.5">
+        <span style="font-size:0.7rem;color:var(--muted);margin-top:3px;display:block">المعيار: 3% — Ducab/BICC</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-gold" onclick="calcCableNew()">احسب الكيبل ⚡</button>
+      <button class="btn btn-outline" onclick="clearCableNew()">مسح</button>
+    </div>
+    <div id="cable-result"></div>
+  </div>
+
+  <!-- حساب هبوط الجهد المنفصل -->
+  <div class="card purple">
+    <div class="card-head"><span class="card-icon">📉</span><h2 class="purple">حساب هبوط الجهد — Voltage Drop</h2></div>
+    <p class="section-title" style="color:var(--purple)">Vd = (mV × I × L) / 1000 &nbsp;|&nbsp; mV = (Vd × 1000) / (I × L)</p>
+    <div class="form-grid">
+      <div class="field">
+        <label>نوع الحساب</label>
+        <select id="vd-mode" onchange="toggleVdMode()">
+          <option value="calc_vd">احسب هبوط الجهد Vd (فولت)</option>
+          <option value="calc_mv">احسب قيمة mV/A/m المطلوبة</option>
+        </select>
+      </div>
+      <div class="field" id="vd-mv-f">
+        <label>قيمة mV/A/m (من الجدول)</label>
+        <input type="number" id="vd-mv" placeholder="مثال: 0.9" step="0.001" min="0">
+      </div>
+      <div class="field">
+        <label>التيار I (أمبير)</label>
+        <input type="number" id="vd-i" placeholder="مثال: 100" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label>الطول L (متر)</label>
+        <input type="number" id="vd-l" placeholder="مثال: 120" min="0" step="1">
+      </div>
+      <div class="field" id="vd-maxvd-f" style="display:none">
+        <label>أقصى هبوط مسموح Vd (فولت)</label>
+        <input type="number" id="vd-maxvd" placeholder="مثال: 11.4" step="0.1" min="0">
+      </div>
+      <div class="field">
+        <label>الفولتية الكلية (V)</label>
+        <input type="number" id="vd-volt" value="380" min="100" step="1">
+      </div>
+      <div class="field">
+        <label>نسبة الهبوط المسموحة (%)</label>
+        <input type="number" id="vd-pct" value="3" min="1" max="10" step="0.5">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-cyan" onclick="calcVD()">احسب 📉</button>
+      <button class="btn btn-outline" onclick="clearVD()">مسح</button>
+    </div>
+    <div id="vd-result"></div>
+  </div>
+
+  <!-- الأجهزة المنزلية -->
+  <div class="card">
+    <div class="card-head"><span class="card-icon">🏠</span><h2>الأجهزة الكهربائية المنزلية</h2></div>
+    <p class="section-title">اختر الأجهزة أو أدخل حملاً مخصصاً</p>
+    <div class="appliance-grid" id="appliance-grid"></div>
+    <div class="custom-app-row">
+      <div class="field"><label>اسم الجهاز المخصص</label><input type="text" id="cust-name" placeholder="مثال: مضخة ماء"></div>
+      <div class="field"><label>القدرة (واط)</label><input type="number" id="cust-watt" placeholder="واط" min="0"></div>
+      <div class="field"><label>العدد</label><input type="number" id="cust-qty" value="1" min="1" style="width:80px"></div>
+      <button class="btn btn-gold btn-sm" onclick="addCustomAppliance()">+ أضف</button>
+    </div>
+    <div id="custom-list"></div>
+    <div class="result-box" id="load-summary" style="display:none">
+      <div class="result-grid" id="load-summary-grid"></div>
+    </div>
+  </div>
+
+  <!-- جداول Ducab الثابتة -->
+  <div class="card" style="border-color:var(--border2)">
+    <div class="card-head"><span class="card-icon">📋</span><h2>جداول Ducab / BICC — 600/1000V</h2></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t17')" id="dt-t17">Single Cu Arm.</button>
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t18')" id="dt-t18">Single Cu Unarm.</button>
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t20')" id="dt-t20">2-Core Cu Arm.</button>
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t23')" id="dt-t23">3-Core Cu Arm.</button>
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t24')" id="dt-t24">3-Core Cu Unarm.</button>
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t26')" id="dt-t26">4-Core Cu Arm.</button>
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t27')" id="dt-t27">4-Core Cu Unarm.</button>
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t17al')" id="dt-t17al">Single Al Arm.</button>
+      <button class="btn btn-outline btn-sm" onclick="showDucabTable('t23al')" id="dt-t23al">3-Core Al Arm.</button>
+    </div>
+    <div id="ducab-table-container"></div>
+    <div style="font-size:0.7rem;color:var(--muted);margin-top:10px;padding:8px;background:rgba(0,0,0,0.2);border-radius:8px">
+      <strong style="color:var(--gold)">شروط التركيب:</strong> Ambient: 30°C | Ground: 15°C | Soil: 1.2°C·m/W | Depth: 0.5m &nbsp;|&nbsp;
+      <strong style="color:var(--cyan)">المصدر:</strong> Ducab / BICC Cable Catalogue
+    </div>
+  </div>
+
+</div>
+
+<!-- =================== TAB 2: CURRENT =================== -->
+<div id="tab-current" class="panel">
+  <div class="card">
+    <div class="card-head"><span class="card-icon">⚡</span><h2>حساب التيار من القدرة</h2></div>
+    <p class="section-title">محولة / مولدة / حمل — أحادي أو ثلاثي الطور</p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>نوع المعدة أو الحمل</label>
+        <select id="cur-type">
+          <option value="load">حمل كهربائي (Load)</option>
+          <option value="transformer">محولة (Transformer)</option>
+          <option value="generator">مولدة (Generator)</option>
+          <option value="motor">محرك كهربائي (Motor)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>نظام الكهرباء</label>
+        <select id="cur-phase" onchange="toggleCurPhase()">
+          <option value="1">أحادي الطور — Single Phase 220V</option>
+          <option value="3">ثلاثي الطور — Three Phase 380V</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>وحدة الإدخال</label>
+        <select id="cur-unit">
+          <option value="kw">كيلو واط (kW)</option>
+          <option value="kva">كيلو فولت أمبير (kVA)</option>
+          <option value="hp">حصان (HP)</option>
+          <option value="w">واط (W)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>القدرة</label>
+        <input type="number" id="cur-power" placeholder="أدخل القدرة" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label>معامل القدرة (Cos φ)</label>
+        <input type="number" id="cur-pf" value="0.85" min="0.1" max="1" step="0.01">
+      </div>
+      <div class="field" id="cur-eff-field">
+        <label>الكفاءة (%) — للمحركات</label>
+        <input type="number" id="cur-eff" value="90" min="50" max="100" step="1">
+      </div>
+      <div class="field">
+        <label>الجهد (V) — اختياري تعديل</label>
+        <input type="number" id="cur-volt" value="220" min="100" step="1">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-cyan" onclick="calcCurrent()">احسب التيار ⚡</button>
+      <button class="btn btn-outline" onclick="clearCurrent()">مسح</button>
+    </div>
+    <div id="current-result"></div>
+  </div>
+
+  <div class="card green">
+    <div class="card-head"><span class="card-icon">📊</span><h2 class="green">جدول التيارات السريع</h2></div>
+    <p class="section-title">تيارات الأحمال الشائعة في العراق — 220V/380V</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>الحمل</th><th>القدرة</th><th>تيار 1ϕ (A)</th><th>تيار 3ϕ (A)</th><th>ملاحظة</th></tr>
+        </thead>
+        <tbody id="quick-table"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- =================== TAB 3: BUSBAR =================== -->
+<div id="tab-busbar" class="panel">
+  <div class="card gold">
+    <div class="card-head"><span class="card-icon">📋</span><h2 class="gold">جدول قياسات الباز بار المعتمد (نحاس)</h2></div>
+    <p class="section-title">Busbar Sizes — بيانات الشركة المصنعة — نحاس ETP Grade</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>القياس (سماكة × عرض mm)</th><th>المساحة (mm²)</th><th>تيار أقصى (A)</th><th>الاستخدام الشائع</th></tr>
+        </thead>
+        <tbody id="bb-std-table"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- =================== TAB 4: BREAKER =================== -->
+<div id="tab-breaker" class="panel">
+  <div class="card red">
+    <div class="card-head"><span class="card-icon">🔲</span><h2 class="red">حساب القاطع الكهربائي</h2></div>
+
+    <p class="section-title">اختر نوع القاطع</p>
+    <div class="breaker-type-grid">
+      <div class="br-type active" id="brt-mcb" onclick="selBreaker('mcb')">
+        <div class="br-type-name">MCB</div>
+        <div class="br-type-desc">Miniature Circuit Breaker<br>حتى 125A</div>
+      </div>
+      <div class="br-type" id="brt-mccb" onclick="selBreaker('mccb')">
+        <div class="br-type-name">MCCB</div>
+        <div class="br-type-desc">Molded Case CB<br>16A — 1600A</div>
+      </div>
+      <div class="br-type" id="brt-acb" onclick="selBreaker('acb')">
+        <div class="br-type-name">ACB</div>
+        <div class="br-type-desc">Air Circuit Breaker<br>630A — 6300A</div>
+      </div>
+      <div class="br-type" id="brt-rcd" onclick="selBreaker('rcd')">
+        <div class="br-type-name">RCD/RCCB</div>
+        <div class="br-type-desc">Residual Current<br>حماية تسرب أرضي</div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>مصدر التحديد</label>
+        <select id="br-src" onchange="toggleBrSrc()">
+          <option value="load">من القدرة (kW)</option>
+          <option value="current">من التيار المعطى (A)</option>
+          <option value="cable">من مساحة الكيبل (mm²)</option>
+        </select>
+      </div>
+      <div class="field" id="br-load-f">
+        <label>القدرة الكلية (كيلو واط)</label>
+        <input type="number" id="br-kw" placeholder="مثال: 15" min="0" step="0.1">
+      </div>
+      <div class="field" id="br-cur-f" style="display:none">
+        <label>التيار (أمبير)</label>
+        <input type="number" id="br-amp" placeholder="مثال: 63" min="0">
+      </div>
+      <div class="field" id="br-cab-f" style="display:none">
+        <label>مساحة مقطع الكيبل (mm²)</label>
+        <select id="br-cs">
+          <option value="1.5">1.5 mm²</option>
+          <option value="2.5">2.5 mm²</option>
+          <option value="4">4 mm²</option>
+          <option value="6">6 mm²</option>
+          <option value="10">10 mm²</option>
+          <option value="16">16 mm²</option>
+          <option value="25">25 mm²</option>
+          <option value="35">35 mm²</option>
+          <option value="50">50 mm²</option>
+          <option value="70">70 mm²</option>
+          <option value="95">95 mm²</option>
+          <option value="120">120 mm²</option>
+          <option value="150">150 mm²</option>
+          <option value="185">185 mm²</option>
+          <option value="240">240 mm²</option>
+          <option value="300">300 mm²</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>نظام الكهرباء</label>
+        <select id="br-phase">
+          <option value="1">أحادي الطور — 1P / 2P</option>
+          <option value="3">ثلاثي الطور — 3P / 4P</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>معامل القدرة (للحسابات)</label>
+        <input type="number" id="br-pf" value="0.85" min="0.1" max="1" step="0.01">
+      </div>
+      <div class="field" id="br-rcd-f" style="display:none">
+        <label>تيار التسرب Idn (mA)</label>
+        <select id="br-idn">
+          <option value="10">10 mA — حماية جسم إنسان</option>
+          <option value="30" selected>30 mA — حماية قياسية (IEC)</option>
+          <option value="100">100 mA — حماية أجهزة</option>
+          <option value="300">300 mA — حماية حريق</option>
+          <option value="500">500 mA — حماية صناعية</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-gold" onclick="calcBreaker()">حدد القاطع المناسب 🔲</button>
+      <button class="btn btn-outline" onclick="clearBreaker()">مسح</button>
+    </div>
+    <div id="breaker-result"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="card-icon">📋</span><h2>مقارنة أنواع القواطع</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>النوع</th><th>نطاق التيار</th><th>قدرة القطع</th><th>الاستخدام</th><th>المعيار</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong style="color:var(--cyan)">MCB</strong></td><td>1 — 125A</td><td>6 — 25 kA</td><td>توزيع منزلي، لوحات فرعية</td><td>IEC 60898</td></tr>
+          <tr><td><strong style="color:var(--gold)">MCCB</strong></td><td>16 — 1600A</td><td>10 — 150 kA</td><td>لوحات رئيسية، محركات</td><td>IEC 60947-2</td></tr>
+          <tr><td><strong style="color:var(--green)">ACB</strong></td><td>630 — 6300A</td><td>حتى 150 kA</td><td>تغذية رئيسية، مفاتيح كبيرة</td><td>IEC 60947-2</td></tr>
+          <tr><td><strong style="color:var(--red)">RCD/RCCB</strong></td><td>16 — 125A</td><td>مع MCB/MCCB</td><td>حماية من تسرب أرضي</td><td>IEC 61008</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ============================================================
+//  DATA TABLES & CONSTANTS
+// ============================================================
+
+// IEC 60364 Cable current ratings (Iz) in Amperes
+// Key: [material][insulation][installation_method]
+// Values: {cross_section_mm2: ampacity}
+const CABLE_RATINGS = {
+  cu: {
+    pvc: {
+      conduit_wall:  {1.5:13.5, 2.5:18,   4:24,   6:31,   10:43,  16:57,  25:76,  35:94,  50:113, 70:141, 95:169, 120:194, 150:222, 185:254, 240:298, 300:340},
+      tray_air:      {1.5:17.5, 2.5:24,   4:32,   6:41,   10:57,  16:76,  25:101, 35:125, 50:151, 70:188, 95:226, 120:261, 150:298, 185:341, 240:400, 300:458},
+      free_air:      {1.5:19.5, 2.5:27,   4:36,   6:46,   10:63,  16:85,  25:112, 35:138, 50:168, 70:209, 95:252, 120:289, 150:328, 185:382, 240:450, 300:514},
+      direct_buried: {1.5:22,   2.5:29,   4:38,   6:47,   10:63,  16:81,  25:104, 35:125, 50:148, 70:183, 95:216, 120:246, 150:278, 185:312, 240:361, 300:408},
+      conduit_ground:{1.5:18,   2.5:24,   4:31,   6:39,   10:52,  16:67,  25:86,  35:103, 50:122, 70:151, 95:179, 120:203, 150:230, 185:260, 240:300, 300:338},
+      duct:          {1.5:16,   2.5:21,   4:27,   6:34,   10:46,  16:61,  25:78,  35:96,  50:115, 70:142, 95:169, 120:192, 150:218, 185:247, 240:285, 300:323}
+    },
+    xlpe: {
+      conduit_wall:  {1.5:17,   2.5:23,   4:30,   6:38,   10:52,  16:69,  25:90,  35:111, 50:133, 70:168, 95:201, 120:232, 150:258, 185:294, 240:344, 300:394},
+      tray_air:      {1.5:22,   2.5:30,   4:40,   6:51,   10:70,  16:94,  25:119, 35:147, 50:178, 70:222, 95:266, 120:304, 150:346, 185:395, 240:463, 300:530},
+      free_air:      {1.5:24,   2.5:33,   4:45,   6:57,   10:80,  16:107, 25:138, 35:169, 50:207, 70:258, 95:312, 120:358, 150:406, 185:463, 240:546, 300:629},
+      direct_buried: {1.5:26,   2.5:34,   4:44,   6:56,   10:73,  16:95,  25:121, 35:146, 50:173, 70:213, 95:252, 120:287, 150:324, 185:363, 240:419, 300:474},
+      conduit_ground:{1.5:22,   2.5:29,   4:37,   6:46,   10:61,  16:79,  25:101, 35:122, 50:144, 70:178, 95:211, 120:240, 150:271, 185:306, 240:354, 300:401},
+      duct:          {1.5:20,   2.5:26,   4:34,   6:43,   10:57,  16:74,  25:95,  35:114, 50:135, 70:167, 95:198, 120:225, 150:255, 185:288, 240:333, 300:377}
+    }
+  },
+  al: {
+    pvc: {
+      conduit_wall:  {16:44, 25:59, 35:73, 50:88, 70:110, 95:132, 120:152, 150:174, 185:198, 240:232, 300:266},
+      tray_air:      {16:59, 25:79, 35:97, 50:118, 70:148, 95:178, 120:206, 150:234, 185:268, 240:315, 300:360},
+      free_air:      {16:66, 25:88, 35:108, 50:132, 70:165, 95:198, 120:228, 150:259, 185:300, 240:354, 300:405},
+      direct_buried: {16:62, 25:81, 35:98, 50:116, 70:143, 95:170, 120:193, 150:218, 185:245, 240:283, 300:321},
+      conduit_ground:{16:52, 25:67, 35:80, 50:95, 70:117, 95:140, 120:159, 150:180, 185:203, 240:234, 300:265},
+      duct:          {16:48, 25:62, 35:75, 50:89, 70:110, 95:131, 120:149, 185:190, 240:219, 300:248}
+    },
+    xlpe: {
+      conduit_wall:  {16:54, 25:70, 35:86, 50:104, 70:131, 95:157, 120:181, 150:201, 185:230, 240:269, 300:308},
+      tray_air:      {16:73, 25:94, 35:115, 50:140, 70:175, 95:210, 120:242, 150:275, 185:314, 240:369, 300:422},
+      free_air:      {16:84, 25:108, 35:132, 50:161, 70:201, 95:242, 120:278, 150:317, 185:362, 240:427, 300:490},
+      direct_buried: {16:74, 25:96, 35:115, 50:137, 70:169, 95:200, 120:228, 150:257, 185:289, 240:334, 300:378},
+      conduit_ground:{16:61, 25:79, 35:95, 50:112, 70:138, 95:165, 120:188, 150:212, 185:240, 240:277, 300:313},
+      duct:          {16:57, 25:74, 35:89, 50:106, 70:130, 95:155, 120:177, 150:200, 185:226, 240:261, 300:296}
+    }
+  }
+};
+
+// Temperature correction factors (IEC 60364-5-52, ambient ref 30°C for air, 20°C for ground)
+const TEMP_FACTORS = {
+  pvc:  {25:1.03, 30:1.0, 35:0.94, 40:0.87, 45:0.79, 50:0.71},
+  xlpe: {25:1.02, 30:1.0, 35:0.96, 40:0.91, 45:0.87, 50:0.82},
+  epr:  {25:1.02, 30:1.0, 35:0.96, 40:0.91, 45:0.87, 50:0.82}
+};
+// Ground temp corrections (buried cables) ref 15°C
+const TEMP_FACTORS_GND = {
+  pvc:  {10:1.07, 15:1.0, 20:0.93, 25:0.89, 30:0.77, 35:0.64},
+  xlpe: {10:1.05, 15:1.0, 20:0.96, 25:0.89, 30:0.83, 35:0.77}
+};
+
+// Grouping correction factors
+const GROUP_FACTORS = {1:1.0, 2:0.80, 3:0.70, 4:0.65, 5:0.60, 6:0.57};
+
+// Resistivity (mΩ·mm²/m)
+const RESISTIVITY = { cu: 0.01724, al: 0.02825 };
+const REACTANCE = 0.08; // typical mΩ/m for medium cables
+
+// Standard cable sizes
+const CABLE_SIZES = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300];
+
+// Voltage drop limit per IEC/BS — Iraqi standard follows
+const VD_LIMITS = { 3: 0.03, 5: 0.05, 7: 0.07 };
+
+// ============================================================
+//  APPLIANCES DATABASE
+// ============================================================
+const APPLIANCES_DB = [
+  {id:'ac_075t',  icon:'❄️',  name:'مكيف ¾ طن',      watt:900,   qty:0},
+  {id:'ac_1t',    icon:'❄️',  name:'مكيف 1 طن',      watt:1200,  qty:0},
+  {id:'ac_1.5t',  icon:'❄️',  name:'مكيف 1.5 طن',    watt:1800,  qty:0},
+  {id:'ac_2t',    icon:'❄️',  name:'مكيف 2 طن',      watt:2400,  qty:0},
+  {id:'ac_2.5t',  icon:'❄️',  name:'مكيف 2.5 طن',    watt:3000,  qty:0},
+  {id:'ac_3t',    icon:'❄️',  name:'مكيف 3 طن',      watt:3600,  qty:0},
+  {id:'ac_5t',    icon:'❄️',  name:'مكيف 5 طن',      watt:5850,  qty:0},
+  {id:'fridge',   icon:'🧊',  name:'ثلاجة عادية',    watt:150,   qty:0},
+  {id:'fridge2',  icon:'🧊',  name:'ثلاجة كبيرة',    watt:300,   qty:0},
+  {id:'washer',   icon:'👕',  name:'غسالة ملابس',    watt:2000,  qty:0},
+  {id:'dryer',    icon:'🌀',  name:'مجفف ملابس',     watt:3000,  qty:0},
+  {id:'oven',     icon:'🔥',  name:'فرن كهربائي',    watt:2200,  qty:0},
+  {id:'micro',    icon:'📡',  name:'مايكروويف',       watt:1200,  qty:0},
+  {id:'kettle',   icon:'☕',  name:'كتلي / غلاية',   watt:2000,  qty:0},
+  {id:'water_h',  icon:'🚿',  name:'سخان ماء 50L',   watt:2000,  qty:0},
+  {id:'water_h2', icon:'🚿',  name:'سخان ماء 80L',   watt:3000,  qty:0},
+  {id:'pump',     icon:'💧',  name:'مضخة ماء 0.5HP', watt:373,   qty:0},
+  {id:'pump2',    icon:'💧',  name:'مضخة ماء 1HP',   watt:746,   qty:0},
+  {id:'tv_led',   icon:'📺',  name:'تلفاز LED 55"',  watt:100,   qty:0},
+  {id:'pc',       icon:'💻',  name:'كمبيوتر مكتبي',  watt:400,   qty:0},
+  {id:'laptop',   icon:'💻',  name:'لابتوب',          watt:65,    qty:0},
+  {id:'light_led',icon:'💡',  name:'إضاءة LED 10W',  watt:10,    qty:0},
+  {id:'light_fl', icon:'💡',  name:'فلورسنت 36W',    watt:36,    qty:0},
+  {id:'fan',      icon:'🌀',  name:'مروحة سقف',      watt:75,    qty:0},
+  {id:'dishwash', icon:'🍽️',  name:'غسالة صحون',     watt:1800,  qty:0},
+  {id:'iron',     icon:'👔',  name:'مكواة',           watt:2000,  qty:0},
+  {id:'vacuum',   icon:'🧹',  name:'مكنسة كهربائية', watt:1500,  qty:0},
+  {id:'router',   icon:'📶',  name:'راوتر / انترنت', watt:15,    qty:0},
+  {id:'intercom', icon:'🔔',  name:'انتركوم / نظام', watt:50,    qty:0},
+];
+
+let customAppliances = [];
+let selectedBreakerType = 'mcb';
+
+function renderAppliances() {
+  const grid = document.getElementById('appliance-grid');
+  grid.innerHTML = APPLIANCES_DB.map(a => `
+    <div class="appliance-item" id="app-${a.id}">
+      <div class="app-icon">${a.icon}</div>
+      <div class="app-info">
+        <div class="app-name">${a.name}</div>
+        <div class="app-watt">${a.watt} واط</div>
+        <div class="app-qty">
+          <button onclick="appQty('${a.id}',-1)">−</button>
+          <span class="app-qty-val" id="qty-${a.id}">0</span>
+          <button onclick="appQty('${a.id}',+1)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function appQty(id, delta) {
+  const app = APPLIANCES_DB.find(a=>a.id===id);
+  app.qty = Math.max(0, app.qty + delta);
+  document.getElementById('qty-' + id).textContent = app.qty;
+  const el = document.getElementById('app-' + id);
+  el.classList.toggle('selected', app.qty > 0);
+  updateLoadSummary();
+}
+
+function addCustomAppliance() {
+  const name = document.getElementById('cust-name').value.trim();
+  const watt = parseFloat(document.getElementById('cust-watt').value);
+  const qty  = parseInt(document.getElementById('cust-qty').value) || 1;
+  if (!name || isNaN(watt) || watt <= 0) return;
+  customAppliances.push({name, watt, qty});
+  document.getElementById('cust-name').value='';
+  document.getElementById('cust-watt').value='';
+  document.getElementById('cust-qty').value='1';
+  renderCustomList();
+  updateLoadSummary();
+}
+
+function removeCustom(idx) {
+  customAppliances.splice(idx,1);
+  renderCustomList();
+  updateLoadSummary();
+}
+
+function renderCustomList() {
+  const cont = document.getElementById('custom-list');
+  if (!customAppliances.length) { cont.innerHTML=''; return; }
+  cont.innerHTML = `<div style="margin-bottom:10px">` +
+    customAppliances.map((a,i)=>`
+      <span class="info-pill ip-gold" style="margin:3px">
+        ${a.name} — ${a.watt}W × ${a.qty}
+        <span onclick="removeCustom(${i})" style="cursor:pointer;margin-right:4px;color:var(--red)">✕</span>
+      </span>
+    `).join('') + '</div>';
+}
+
+function getTotalApplianceLoad() {
+  let total = 0;
+  APPLIANCES_DB.forEach(a => { total += a.watt * a.qty; });
+  customAppliances.forEach(a => { total += a.watt * a.qty; });
+  return total;
+}
+
+function updateLoadSummary() {
+  const total = getTotalApplianceLoad();
+  const box = document.getElementById('load-summary');
+  if (total <= 0) { box.style.display='none'; return; }
+  box.style.display='block';
+  const kw = total/1000;
+  const i1 = kw*1000/(220*0.85);
+  const i3 = kw*1000/(Math.sqrt(3)*380*0.85);
+  document.getElementById('load-summary-grid').innerHTML = `
+    <div class="result-item hi"><div class="r-label">إجمالي القدرة</div><div class="r-val">${kw.toFixed(2)}</div><div class="r-unit">كيلو واط</div></div>
+    <div class="result-item hi2"><div class="r-label">القدرة الظاهرية</div><div class="r-val">${(kw/0.85).toFixed(2)}</div><div class="r-unit">kVA</div></div>
+    <div class="result-item hi3"><div class="r-label">تيار أحادي 220V</div><div class="r-val">${i1.toFixed(1)}</div><div class="r-unit">أمبير</div></div>
+    <div class="result-item hi5"><div class="r-label">تيار ثلاثي 380V</div><div class="r-val">${i3.toFixed(1)}</div><div class="r-unit">أمبير</div></div>
+  `;
+}
+
+// ============================================================
+//  DUCAB / BICC CABLE TABLES — 600/1000V PVC
+// ============================================================
+// Format: { mm2: [ground_A, duct_A, air_A, ground_mV, duct_mV, air_mV] }
+
+const DUCAB = {
+  // Table 17 — Single Core Armoured PVC Copper
+  t17: { title:'Single Core Armoured PVC — Copper (Table 17)', data:{
+    50:[235,222,222,0.87,0.93,0.87], 70:[290,280,285,0.62,0.70,0.62],
+    95:[345,330,346,0.47,0.56,0.47], 120:[390,370,402,0.39,0.48,0.39],
+    150:[435,405,463,0.33,0.43,0.33], 185:[490,440,529,0.28,0.39,0.28],
+    240:[560,500,625,0.24,0.35,0.24], 300:[630,550,720,0.21,0.32,0.21],
+    400:[700,580,815,0.20,0.30,0.20], 500:[770,620,918,0.18,0.28,0.18],
+    630:[840,670,1027,0.17,0.26,0.17], 800:[888,692,1119,0.17,0.25,0.17],
+    1000:[942,735,1214,0.16,0.24,0.16]
+  }},
+  // Table 18 — Single Core Unarmoured PVC Copper
+  t18: { title:'Single Core Unarmoured PVC — Copper (Table 18)', data:{
+    50:[230,240,209,0.85,0.93,0.87], 70:[285,295,270,0.61,0.70,0.61],
+    95:[335,345,330,0.45,0.56,0.45], 120:[385,395,385,0.36,0.48,0.37],
+    150:[435,445,445,0.31,0.43,0.31], 185:[490,500,511,0.26,0.39,0.26],
+    240:[570,580,606,0.22,0.35,0.22], 300:[650,650,701,0.19,0.32,0.20],
+    400:[740,750,820,0.17,0.30,0.18], 500:[840,850,936,0.16,0.28,0.16],
+    630:[960,960,1069,0.15,0.26,0.15], 800:[1120,1130,1214,0.15,0.25,0.15],
+    1000:[1300,1320,1349,0.14,0.24,0.14]
+  }},
+  // Table 20 — Two Core Armoured PVC Copper
+  t20: { title:'Two Core Armoured PVC — Copper (Table 20)', data:{
+    16:[140,115,115,2.9,2.9,2.9], 25:[180,145,152,1.9,1.9,1.9],
+    35:[215,175,188,1.3,1.3,1.3], 50:[255,210,228,1.0,1.0,1.0],
+    70:[315,260,291,0.7,0.7,0.7], 95:[381,313,354,0.5,0.5,0.5],
+    120:[410,344,430,0.4,0.4,0.4], 150:[472,384,480,0.4,0.4,0.4],
+    185:[539,432,540,0.3,0.3,0.3], 240:[632,504,636,0.2,0.2,0.2],
+    300:[708,560,732,0.2,0.2,0.2]
+  }},
+  // Table 23 — Three Core Armoured PVC Copper
+  t23: { title:'Three Core Armoured PVC — Copper (Table 23)', data:{
+    16:[115,94,99,2.5,2.5,2.5], 25:[150,125,131,1.7,1.7,1.7],
+    35:[180,150,162,1.2,1.2,1.2], 50:[215,175,197,0.9,0.9,0.9],
+    70:[265,215,251,0.6,0.6,0.6], 95:[315,260,304,0.5,0.5,0.5],
+    120:[360,300,353,0.4,0.4,0.4], 150:[405,335,406,0.3,0.3,0.3],
+    185:[460,380,463,0.3,0.3,0.3], 240:[530,440,546,0.2,0.2,0.2],
+    300:[590,495,628,0.2,0.2,0.2]
+  }},
+  // Table 24 — Three Core Unarmoured PVC Copper
+  t24: { title:'Three Core Unarmoured PVC — Copper (Table 24)', data:{
+    16:[120,93,100,2.5,2.5,2.5], 25:[145,125,127,1.7,1.7,1.7],
+    35:[180,145,158,1.2,1.2,1.2], 50:[215,175,192,0.9,0.9,0.9],
+    70:[265,215,246,0.6,0.6,0.6], 95:[315,255,298,0.5,0.5,0.5],
+    120:[365,300,346,0.4,0.4,0.4], 150:[405,330,399,0.3,0.3,0.3],
+    185:[465,380,456,0.3,0.3,0.3], 240:[540,440,538,0.2,0.2,0.2],
+    300:[600,500,621,0.2,0.2,0.2]
+  }},
+  // Table 26 — Four Core Armoured PVC Copper (Full Neutral)
+  t26: { title:'Four Core Armoured PVC — Copper Full Neutral (Table 26)', data:{
+    16:[115,94,99,2.5,2.5,2.5], 25:[150,125,131,1.7,1.7,1.7],
+    35:[180,150,162,1.2,1.2,1.2], 50:[215,175,197,0.9,0.9,0.9],
+    70:[265,215,251,0.6,0.6,0.6], 95:[315,260,304,0.5,0.5,0.5],
+    120:[360,300,353,0.4,0.4,0.4], 150:[405,335,406,0.3,0.3,0.3],
+    185:[460,380,463,0.3,0.3,0.3], 240:[530,440,546,0.2,0.2,0.2],
+    300:[590,495,628,0.2,0.2,0.2]
+  }},
+  // Table 27 — Four Core Unarmoured PVC Copper
+  t27: { title:'Four Core Unarmoured PVC — Copper (Table 27)', data:{
+    16:[120,93,100,2.5,2.5,2.5], 25:[145,125,127,1.7,1.7,1.7],
+    35:[180,145,158,1.2,1.2,1.2], 50:[215,175,192,0.9,0.9,0.9],
+    70:[265,215,246,0.6,0.6,0.6], 95:[315,255,298,0.5,0.5,0.5],
+    120:[365,300,346,0.4,0.4,0.4], 150:[405,330,399,0.3,0.3,0.3],
+    185:[465,380,456,0.3,0.3,0.3], 240:[540,440,538,0.2,0.2,0.2],
+    300:[600,500,621,0.2,0.2,0.2]
+  }},
+  // Table 17 Aluminium — Single Core Armoured PVC
+  t17al: { title:'Single Core Armoured PVC — Aluminium (Table 17)', data:{
+    50:[175,180,162,1.40,1.60,1.40], 70:[220,220,207,0.98,1.00,0.98],
+    95:[260,260,252,0.72,0.79,0.74], 120:[295,295,292,0.58,0.66,0.60],
+    150:[330,330,337,0.48,0.57,0.49], 185:[375,365,391,0.39,0.49,0.41],
+    240:[435,410,465,0.31,0.42,0.34], 300:[490,455,540,0.27,0.38,0.29],
+    400:[540,480,625,0.35,0.38,0.25], 500:[580,510,714,0.31,0.35,0.22],
+    630:[630,540,801,0.28,0.32,0.20]
+  }},
+  // Table 23 Aluminium — Three Core Armoured PVC
+  t23al: { title:'Three Core Armoured PVC — Aluminium (Table 23)', data:{
+    16:[89,72,74,4.2,4.2,4.2], 25:[115,94,98,2.7,2.7,2.7],
+    35:[135,110,120,1.9,1.9,1.9], 50:[165,135,145,1.4,1.4,1.4],
+    70:[200,165,185,1.0,1.0,1.0], 95:[240,200,224,0.7,0.7,0.7],
+    120:[275,230,264,0.6,0.6,0.6], 150:[310,255,305,0.5,0.5,0.5],
+    185:[350,295,350,0.4,0.4,0.4], 240:[410,340,418,0.3,0.3,0.3],
+    300:[460,385,488,0.3,0.3,0.3]
+  }}
+};
+
+// XLPE Table 31 — Three/Four Core Armoured Copper (selected rows at max rating)
+const DUCAB_XLPE = {
+  t31: { title:'Three/Four Core XLPE Armoured — Copper (Table 31 BS 5467)', data:{
+    16:[115,null,99,2.50,null,2.50], 25:[150,null,131,1.65,null,1.65],
+    35:[180,null,162,1.15,null,1.15], 50:[215,null,197,0.865,null,0.865],
+    70:[265,null,251,0.607,null,0.607], 95:[315,null,304,0.446,null,0.446],
+    120:[360,null,353,0.366,null,0.366], 150:[405,null,406,0.303,null,0.303],
+    185:[460,null,463,0.255,null,0.255], 240:[530,null,546,0.211,null,0.211],
+    300:[590,null,628,0.185,null,0.185], 400:[667,null,728,0.166,null,0.166]
+  }}
+};
+
+// Map: cores + armour + insul + material → table key
+function getDucabTableKey(cores, armour, insul, mat) {
+  if (insul==='xlpe') return 't31';
+  if (mat==='al') {
+    if (cores==='1') return 't17al';
+    return 't23al';
+  }
+  // copper PVC
+  const map = {
+    '1_armoured':'t17', '1_unarmoured':'t18',
+    '2_armoured':'t20', '2_unarmoured':'t20',
+    '3_armoured':'t23', '3_unarmoured':'t24',
+    '4_armoured':'t26', '4_unarmoured':'t27'
+  };
+  return map[`${cores}_${armour}`] || 't23';
+}
+
+// Install method index: 0=ground, 1=duct, 2=air
+function getInstIdx(inst) {
+  return inst==='ground'?0:inst==='duct'?1:2;
+}
+
+// ============================================================
+//  NEW CABLE CALCULATOR — Ducab based
+// ============================================================
+function toggleCableLoad() {
+  const t = document.getElementById('c-load-type').value;
+  document.getElementById('c-amp-f').style.display  = t==='current' ? '' : 'none';
+  document.getElementById('c-kw-f').style.display   = t==='kw'      ? '' : 'none';
+  document.getElementById('c-kva-f').style.display  = t==='kva'     ? '' : 'none';
+  // kVA لا يحتاج معامل قدرة — التيار يُحسب مباشرة من S
+  document.getElementById('c-pf-f').style.display   = (t==='kw' || t==='appliance') ? '' : 'none';
+}
+
+function updateCableVolt() {
+  const ph = document.getElementById('c-phase').value;
+  document.getElementById('c-volt').value = ph==='1' ? '220' : '380';
+}
+
+function calcCableNew() {
+  const loadType = document.getElementById('c-load-type').value;
+  const pf       = parseFloat(document.getElementById('c-pf').value) || 0.85;
+  const volt     = parseFloat(document.getElementById('c-volt').value) || 380;
+  const phase    = document.getElementById('c-phase').value;
+  const length   = parseFloat(document.getElementById('c-length').value);
+  const mat      = document.getElementById('c-material').value;
+  const insul    = document.getElementById('c-insul').value;
+  const cores    = document.getElementById('c-cores').value;
+  const armour   = document.getElementById('c-armour').value;
+  const inst     = document.getElementById('c-install').value;
+  const vdPct    = parseFloat(document.getElementById('c-vdrop-pct').value) || 3;
+
+  if (isNaN(length) || length <= 0) { showCableError('أدخل طول صحيح للكيبل'); return; }
+
+  // حساب تيار التصميم Ib
+  let Ib, loadDesc;
+  if (loadType === 'current') {
+    Ib = parseFloat(document.getElementById('c-amp').value);
+    loadDesc = `${Ib} A مباشر`;
+  } else if (loadType === 'kw') {
+    const kw = parseFloat(document.getElementById('c-load-kw').value);
+    if (isNaN(kw) || kw <= 0) { showCableError('أدخل قيمة صحيحة للقدرة'); return; }
+    Ib = phase==='1' ? kw*1000/(volt*pf) : kw*1000/(Math.sqrt(3)*volt*pf);
+    loadDesc = `${kw} kW | Cos φ = ${pf}`;
+  } else if (loadType === 'kva') {
+    const kva = parseFloat(document.getElementById('c-load-kva').value);
+    if (isNaN(kva) || kva <= 0) { showCableError('أدخل قيمة صحيحة للقدرة'); return; }
+    // kVA → تيار مباشرة بدون Cos φ
+    Ib = phase==='1' ? kva*1000/volt : kva*1000/(Math.sqrt(3)*volt);
+    loadDesc = `${kva} kVA | I = S/(√3×V)`;
+  } else {
+    const totalW = getTotalApplianceLoad();
+    if (totalW <= 0) { showCableError('لم يتم تحديد أي أجهزة'); return; }
+    Ib = phase==='1' ? totalW/(volt*pf) : totalW/(Math.sqrt(3)*volt*pf);
+    loadDesc = `${(totalW/1000).toFixed(2)} kW من الأجهزة`;
+  }
+
+  if (isNaN(Ib) || Ib <= 0) { showCableError('أدخل قيمة صحيحة للحمل'); return; }
+
+  // جدول Ducab
+  const tKey = getDucabTableKey(cores, armour, insul, mat);
+  const tbl  = insul==='xlpe' ? DUCAB_XLPE[tKey] : DUCAB[tKey];
+  if (!tbl) { showCableError('لا يوجد جدول لهذا التركيب'); return; }
+
+  const instIdx = getInstIdx(inst);
+  const instNames = ['مدفون مباشرة (Ground)', 'قناة/أنبوب (Duct)', 'هواء (Air)'];
+  const sizes = Object.keys(tbl.data).map(Number).sort((a,b) => a-b);
+  const maxSingleIz = tbl.data[sizes[sizes.length-1]][instIdx];
+
+  // أقصى هبوط مسموح
+  const VdMax = volt * vdPct / 100;
+  const mvReq = (VdMax * 1000) / (Ib * length);
+
+  // ===== منطق الكيبلات المتوازية =====
+  // نحسب لكل مقطع كم كيبل يلزم
+  function calcParallelOption(size) {
+    const row = tbl.data[size];
+    if (!row) return null;
+    const Iz  = row[instIdx];
+    const mv  = row[instIdx+3];
+    if (!Iz || !mv) return null;
+
+    // عدد الكيبلات بناءً على التيار
+    const nByCurrent = Math.ceil(Ib / Iz);
+
+    // عدد الكيبلات بناءً على هبوط الجهد
+    // مع n كيبلات متوازية: التيار في كل كيبل = Ib/n
+    // Vd = (mv × (Ib/n) × L) / 1000 ≤ VdMax
+    // n ≥ mv × Ib × L / (1000 × VdMax)
+    const nByVD = Math.ceil((mv * Ib * length) / (1000 * VdMax));
+
+    const n = Math.max(nByCurrent, nByVD);
+    const IperCable = Ib / n;
+    const VdActual  = (mv * IperCable * length) / 1000;
+    const VdPctAct  = VdActual / volt * 100;
+    const totalArea = n * size;
+
+    return { size, n, Iz, mv, IperCable, VdActual, VdPctAct, totalArea, ok: VdPctAct <= vdPct };
+  }
+
+  // اختيار أفضل مقطع للكيبل المفرد (إذا كان كافياً)
+  let singleCableSize = null;
+  for (const s of sizes) {
+    const row = tbl.data[s];
+    const Iz = row[instIdx];
+    const mv = row[instIdx+3];
+    if (Iz >= Ib && mv && mv <= mvReq) {
+      singleCableSize = s;
+      break;
+    }
+  }
+  // إذا ما وُجد كيبل مفرد كافٍ للتيار
+  if (!singleCableSize) {
+    for (const s of sizes) {
+      const row = tbl.data[s];
+      const Iz = row[instIdx];
+      if (Iz >= Ib && s <= 300) { singleCableSize = s; break; }
+    }
+  }
+  // إذا كان الكيبل المفرد أكبر من 300 → غير متوفر
+  if (singleCableSize && singleCableSize > 300) singleCableSize = null;
+
+  // حساب خيارات التوازي — أقصى مقطع 300mm² (الحد الأقصى المتوفر بالسوق العراقي)
+  const maxAllowed = 300;
+  const filteredSizes = sizes.filter(s => s <= maxAllowed);
+  const topSizes = filteredSizes.slice(-4); // آخر 4 مقاطع (150، 185، 240، 300)
+  const parallelOptions = topSizes.map(s => calcParallelOption(s)).filter(Boolean);
+  // رتّب: أقل عدد كيبلات أولاً، ثم أصغر مقطع
+  parallelOptions.sort((a,b) => a.n!==b.n ? a.n-b.n : a.size-b.size);
+
+  const bestOption = parallelOptions[0];
+  // التوازي مطلوب فقط إذا ما وُجد كيبل مفرد كافٍ للتيار وهبوط الجهد معاً
+  const singleOk = singleCableSize !== null && (() => {
+    const row = tbl.data[singleCableSize];
+    if (!row) return false;
+    const mv = row[instIdx+3];
+    if (!mv) return false;
+    const Vd = (mv * Ib * length) / 1000;
+    return (Vd / volt * 100) <= vdPct;
+  })();
+  const needsParallel = !singleOk;
+
+  // تيار عالي جداً → ACB/Busbar
+  const needsBusbar = Ib > 4000;
+  const needsACB    = Ib > 1600;
+
+  // ===== بناء النتيجة =====
+  // جدول خيارات التوازي
+  let parallelRows = parallelOptions.map((opt, i) => `
+    <tr class="${i===0?'recommended':''}">
+      <td><strong style="color:var(--gold)">${opt.size} mm²</strong></td>
+      <td><strong style="color:var(--cyan)">${opt.n}</strong></td>
+      <td>${opt.Iz}</td>
+      <td>${opt.IperCable.toFixed(1)}</td>
+      <td>${opt.mv}</td>
+      <td style="color:${opt.ok?'var(--green)':'var(--red)'}">${opt.VdPctAct.toFixed(2)}%</td>
+      <td>${opt.VdActual.toFixed(2)} V</td>
+      <td>${opt.n * 3} + ${opt.n} N</td>
+      <td>${opt.ok?'<strong style="color:var(--green)">✓</strong>':'<span style="color:var(--red)">✗</span>'}</td>
+    </tr>`).join('');
+
+  // جدول المقارنة الكاملة — مفلتر حسب الحد الأقصى
+  let compRows = filteredSizes.map(s => {
+    const row = tbl.data[s];
+    const Iz = row[instIdx];
+    const mv = row[instIdx+3];
+    const Vd = mv ? (mv * Ib * length) / 1000 : null;
+    const vdP = Vd ? (Vd/volt*100).toFixed(2) : '—';
+    const ok = Iz>=Ib && Vd && (Vd/volt*100)<=vdPct;
+    const isFinal = s === singleCableSize;
+    return `<tr class="${isFinal?'recommended':''}">
+      <td><strong>${s}</strong></td>
+      <td>${Iz||'—'}</td>
+      <td style="color:${Iz>=Ib?'var(--green)':'var(--red)'}">${Iz>=Ib?'✓':'✗'}</td>
+      <td>${mv||'—'}</td>
+      <td style="color:${Vd&&(Vd/volt*100)<=vdPct?'var(--green)':'var(--red)'}">${vdP}%</td>
+      <td>${Vd?Vd.toFixed(2)+'V':'—'}</td>
+      <td>${ok?'<strong style="color:var(--green)">✓ مناسب</strong>':'<span style="color:var(--muted)">—</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  const highCurrentWarning = needsBusbar
+    ? `<div class="result-box danger" style="margin-bottom:12px">
+        <span class="warn">⚠ التيار ${Ib.toFixed(0)}A مرتفع جداً — يُنصح باستخدام <strong>Busbar Trunking System</strong> بدل الكيبلات</span>
+       </div>`
+    : needsACB
+    ? `<div class="result-box warning" style="margin-bottom:12px">
+        <span style="color:var(--gold)">⚡ التيار ${Ib.toFixed(0)}A يستلزم <strong>ACB (Air Circuit Breaker)</strong> كقاطع رئيسي</span>
+       </div>`
+    : '';
+
+  // الكيبل المفرد المختار النهائي (يراعي التيار وهبوط الجهد)
+  let finalSingleSize = null;
+  let smallCableNote = '';
+
+  // تحقق أولاً إذا كان التيار صغير جداً — أقل من أصغر مقطع بالجدول
+  const minTableIz = tbl.data[sizes[0]] ? tbl.data[sizes[0]][instIdx] : 999;
+  if (Ib < minTableIz * 0.5 && sizes[0] >= 16) {
+    // التيار صغير جداً — الكيبل المناسب أصغر من الجداول الموجودة
+    // استخدم جدول IEC المبسط للمقاطع الصغيرة
+    const SMALL_CU = {1.5:13, 2.5:18, 4:24, 6:31, 10:43};
+    const SMALL_AL = {16:44}; // ألومنيوم يبدأ من 16
+    const smallTbl = mat==='cu' ? SMALL_CU : SMALL_AL;
+    const mvSmall  = {1.5:29, 2.5:18, 4:11, 6:7.3, 10:4.4}; // mV/A/m تقريبي IEC
+    
+    for (const [sz, iz] of Object.entries(smallTbl)) {
+      const s = parseFloat(sz);
+      if (iz >= Ib) {
+        const mv = mvSmall[sz] || 29;
+        const Vd = (mv * Ib * length) / 1000;
+        if ((Vd/volt*100) <= vdPct) {
+          finalSingleSize = s;
+          smallCableNote = `<div class="result-note" style="margin-bottom:10px">
+            <span style="color:var(--gold)">⚠ الحمل صغير — الكيبل المناسب ${s}mm² من جداول IEC للمقاطع الصغيرة (خارج نطاق جداول Ducab متعددة الأسلاك)</span>
+          </div>`;
+          break;
+        }
+      }
+    }
+  }
+
+  // إذا ما وُجد من الجداول الصغيرة، ابحث في الجدول العادي
+  if (!finalSingleSize) {
+    for (const s of filteredSizes) {
+      const row = tbl.data[s];
+      if (!row) continue;
+      const Iz = row[instIdx];
+      const mv = row[instIdx+3];
+      if (!Iz || !mv) continue;
+      const Vd = (mv * Ib * length) / 1000;
+      if (Iz >= Ib && (Vd/volt*100) <= vdPct) { finalSingleSize = s; break; }
+    }
+  }
+
+  const singleResult = finalSingleSize
+    ? `<div class="result-item hi2"><div class="r-label">✓ الكيبل المختار</div><div class="r-val gold">${finalSingleSize}</div><div class="r-unit">mm² — كيبل واحد / فيز</div></div>`
+    : `<div class="result-item hi4"><div class="r-label">كيبل مفرد</div><div class="r-val red">غير كافٍ</div><div class="r-unit">يلزم توازي</div></div>`;
+
+  document.getElementById('cable-result').innerHTML = `
+    <div class="result-box ${finalSingleSize ? 'success' : (bestOption&&bestOption.ok?'success':'warning')}">
+      ${highCurrentWarning}
+      ${smallCableNote}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="info-pill ip-cyan">Ib = ${Ib.toFixed(1)} A</span>
+        <span class="info-pill ip-gold">${loadDesc}</span>
+        <span class="info-pill ip-green">VdMax = ${VdMax.toFixed(2)} V (${vdPct}%)</span>
+        <span class="info-pill ip-cyan">mV ≤ ${mvReq.toFixed(3)}</span>
+      </div>
+
+      <div class="result-grid">
+        ${singleResult}
+        ${!finalSingleSize && bestOption ? `
+        <div class="result-item hi3">
+          <div class="r-label">الحل بالتوازي (الأمثل)</div>
+          <div class="r-val green">${bestOption.n} × ${bestOption.size}</div>
+          <div class="r-unit">mm² لكل فيز</div>
+        </div>
+        <div class="result-item hi2">
+          <div class="r-label">إجمالي الكيبلات</div>
+          <div class="r-val gold">${bestOption.n*3} + ${bestOption.n}</div>
+          <div class="r-unit">3 فيز + نيوترال</div>
+        </div>
+        <div class="result-item ${bestOption.ok?'hi3':'hi4'}">
+          <div class="r-label">هبوط الجهد</div>
+          <div class="r-val ${bestOption.ok?'green':'red'}">${bestOption.VdPctAct.toFixed(2)}%</div>
+          <div class="r-unit">${bestOption.VdActual.toFixed(2)} V</div>
+        </div>
+        <div class="result-item hi5">
+          <div class="r-label">تيار كل كيبل</div>
+          <div class="r-val purple">${bestOption.IperCable.toFixed(1)}</div>
+          <div class="r-unit">أمبير / كيبل</div>
+        </div>` : ''}
+        ${finalSingleSize ? (() => {
+          const row = tbl.data[finalSingleSize];
+          const Iz = row[instIdx];
+          const mv = row[instIdx+3];
+          const Vd = (mv * Ib * length) / 1000;
+          return `
+          <div class="result-item hi3">
+            <div class="r-label">تيار التحمل Iz</div>
+            <div class="r-val green">${Iz}</div>
+            <div class="r-unit">أمبير</div>
+          </div>
+          <div class="result-item hi3">
+            <div class="r-label">هبوط الجهد</div>
+            <div class="r-val green">${(Vd/volt*100).toFixed(2)}%</div>
+            <div class="r-unit">${Vd.toFixed(2)} V</div>
+          </div>
+          <div class="result-item hi5">
+            <div class="r-label">mV/A/m</div>
+            <div class="r-val purple">${mv}</div>
+            <div class="r-unit">من جدول Ducab</div>
+          </div>`;
+        })() : ''}
+      </div>
+
+      ${!finalSingleSize && bestOption ? `
+      <hr class="div">
+      <p class="section-title">🔌 مقارنة خيارات التوازي</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr>
+          <th>المقطع</th><th>عدد/فيز</th><th>Iz (A)</th><th>I/كيبل (A)</th>
+          <th>mV/A/m</th><th>Vd%</th><th>Vd (V)</th><th>الإجمالي</th><th>✓</th>
+        </tr></thead>
+        <tbody>${parallelRows}</tbody>
+      </table></div>
+      <div class="result-note">
+        <span class="rec">✓ التوصية: ${bestOption.n} × ${bestOption.size}mm² لكل فيز — إجمالي ${bestOption.n*4} كيبل</span><br>
+        <strong>القانون:</strong> Vd = (mV × (Ib/n) × L) / 1000 = (${bestOption.mv} × ${bestOption.IperCable.toFixed(1)} × ${length}) / 1000 = ${bestOption.VdActual.toFixed(2)} V
+      </div>` : ''}
+      ${finalSingleSize ? `
+      <div class="result-note">
+        <span class="rec">✓ الكيبل المختار: ${finalSingleSize}mm² ${mat==='cu'?'نحاس':'ألومنيوم'} ${cores}-Core ${armour==='armoured'?'Armoured':'Unarmoured'}</span><br>
+        <strong>القانون:</strong> Vd = (mV × I × L) / 1000 = (${tbl.data[finalSingleSize][instIdx+3]} × ${Ib.toFixed(1)} × ${length}) / 1000 = ${((tbl.data[finalSingleSize][instIdx+3]*Ib*length)/1000).toFixed(2)} V
+      </div>` : ''}
+
+      <hr class="div">
+      <p class="section-title">جدول المقارنة الكاملة — ${instNames[instIdx]}</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>mm²</th><th>Iz (A)</th><th>Iz≥Ib</th><th>mV/A/m</th><th>Vd%</th><th>Vd (V)</th><th>الحالة</th></tr></thead>
+        <tbody>${compRows}</tbody>
+      </table></div>
+      <div class="result-note">
+        <strong>الجدول:</strong> ${tbl.title}<br>
+        <strong>المصدر:</strong> Ducab / BICC Cable Catalogue — 600/1000V
+      </div>
+    </div>`;
+}
+
+function showCableError(msg) {
+  document.getElementById('cable-result').innerHTML = `<div class="result-box danger"><span class="warn">⚠ ${msg}</span></div>`;
+}
+
+function clearCableNew() {
+  ['c-amp','c-load-kw','c-load-kva','c-length'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+  document.getElementById('cable-result').innerHTML='';
+}
+
+// Keep old function alias
+function toggleLoadSrc() { toggleCableLoad(); }
+function calcCable() { calcCableNew(); }
+function clearCable() { clearCableNew(); }
+
+// ============================================================
+//  VOLTAGE DROP CALCULATOR
+// ============================================================
+function toggleVdMode() {
+  const mode = document.getElementById('vd-mode').value;
+  document.getElementById('vd-mv-f').style.display    = mode==='calc_vd'?'':'none';
+  document.getElementById('vd-maxvd-f').style.display = mode==='calc_mv'?'':'none';
+}
+
+function calcVD() {
+  const mode = document.getElementById('vd-mode').value;
+  const I    = parseFloat(document.getElementById('vd-i').value);
+  const L    = parseFloat(document.getElementById('vd-l').value);
+  const V    = parseFloat(document.getElementById('vd-volt').value)||380;
+  const pct  = parseFloat(document.getElementById('vd-pct').value)||3;
+
+  if (isNaN(I)||I<=0||isNaN(L)||L<=0) {
+    document.getElementById('vd-result').innerHTML='<div class="result-box danger"><span class="warn">⚠ أدخل التيار والطول</span></div>';
+    return;
+  }
+
+  let html = '';
+  if (mode==='calc_vd') {
+    const mv = parseFloat(document.getElementById('vd-mv').value);
+    if (isNaN(mv)||mv<=0) {
+      document.getElementById('vd-result').innerHTML='<div class="result-box danger"><span class="warn">⚠ أدخل قيمة mV/A/m من الجدول</span></div>';
+      return;
+    }
+    const Vd   = (mv * I * L) / 1000;
+    const VdPct = Vd / V * 100;
+    const VdMax = V * pct / 100;
+    const ok   = VdPct <= pct;
+    html = `<div class="result-box ${ok?'success':'warning'}">
+      <div class="result-grid">
+        <div class="result-item hi2"><div class="r-label">هبوط الجهد Vd</div><div class="r-val gold">${Vd.toFixed(2)}</div><div class="r-unit">فولت</div></div>
+        <div class="result-item ${ok?'hi3':'hi4'}"><div class="r-label">نسبة الهبوط</div><div class="r-val ${ok?'green':'red'}">${VdPct.toFixed(2)}%</div><div class="r-unit">${ok?'✓ ضمن الحد':'✗ تجاوز الحد'}</div></div>
+        <div class="result-item hi"><div class="r-label">أقصى هبوط مسموح</div><div class="r-val">${VdMax.toFixed(2)}</div><div class="r-unit">فولت (${pct}%)</div></div>
+        <div class="result-item hi5"><div class="r-label">الفرق عن الحد</div><div class="r-val purple">${(VdMax-Vd).toFixed(2)}</div><div class="r-unit">فولت ${ok?'متاح':'زيادة'}</div></div>
+      </div>
+      <div class="result-note">
+        <strong>القانون:</strong> Vd = (mV × I × L) / 1000 = (${mv} × ${I} × ${L}) / 1000 = <span class="rec">${Vd.toFixed(2)} V</span><br>
+        <strong>النسبة:</strong> ${Vd.toFixed(2)} / ${V} × 100 = <span class="${ok?'rec':'warn'}">${VdPct.toFixed(2)}%</span>
+      </div>
+    </div>`;
+  } else {
+    const VdMax = parseFloat(document.getElementById('vd-maxvd').value);
+    if (isNaN(VdMax)||VdMax<=0) {
+      document.getElementById('vd-result').innerHTML='<div class="result-box danger"><span class="warn">⚠ أدخل أقصى هبوط مسموح</span></div>';
+      return;
+    }
+    const mvReq = (VdMax * 1000) / (I * L);
+    const pctAct = VdMax / V * 100;
+    html = `<div class="result-box success">
+      <div class="result-grid">
+        <div class="result-item hi2"><div class="r-label">mV/A/m المطلوبة ≤</div><div class="r-val gold">${mvReq.toFixed(3)}</div><div class="r-unit">mV/A/m</div></div>
+        <div class="result-item hi3"><div class="r-label">أقصى هبوط مسموح</div><div class="r-val green">${VdMax.toFixed(2)}</div><div class="r-unit">فولت (${pctAct.toFixed(1)}%)</div></div>
+        <div class="result-item hi"><div class="r-label">التيار</div><div class="r-val">${I}</div><div class="r-unit">أمبير</div></div>
+        <div class="result-item hi5"><div class="r-label">الطول</div><div class="r-val purple">${L}</div><div class="r-unit">متر</div></div>
+      </div>
+      <div class="result-note">
+        <strong>القانون:</strong> mV = (Vd × 1000) / (I × L) = (${VdMax} × 1000) / (${I} × ${L}) = <span class="rec">${mvReq.toFixed(3)} mV/A/m</span><br>
+        اختر من الجدول كيبلاً بقيمة mV/A/m ≤ <strong style="color:var(--gold)">${mvReq.toFixed(3)}</strong> مع قدرة تحمل ≥ ${I} A
+      </div>
+    </div>`;
+  }
+  document.getElementById('vd-result').innerHTML = html;
+}
+
+function clearVD() {
+  ['vd-mv','vd-i','vd-l','vd-maxvd'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
+  document.getElementById('vd-result').innerHTML='';
+}
+
+// ============================================================
+//  DUCAB TABLE DISPLAY
+// ============================================================
+function showDucabTable(key) {
+  // Highlight active button
+  document.querySelectorAll('[id^="dt-"]').forEach(b=>{
+    b.style.borderColor='var(--border2)';b.style.color='var(--muted)';
+  });
+  const btn = document.getElementById('dt-'+key);
+  if(btn){btn.style.borderColor='var(--cyan)';btn.style.color='var(--cyan)';}
+
+  const tbl = DUCAB[key] || DUCAB_XLPE[key];
+  if (!tbl) return;
+
+  const sizes = Object.keys(tbl.data).map(Number).sort((a,b)=>a-b);
+  let rows = sizes.map(s=>{
+    const r = tbl.data[s];
+    return `<tr>
+      <td><strong style="color:var(--gold)">${s}</strong></td>
+      <td>${r[0]||'—'}</td><td>${r[1]||'—'}</td><td>${r[2]||'—'}</td>
+      <td style="color:var(--cyan)">${r[3]||'—'}</td>
+      <td style="color:var(--cyan)">${r[4]||'—'}</td>
+      <td style="color:var(--cyan)">${r[5]||'—'}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('ducab-table-container').innerHTML = `
+    <p style="font-size:0.78rem;color:var(--gold);margin-bottom:8px;font-weight:700">${tbl.title}</p>
+    <div class="tbl-wrap"><table>
+      <thead>
+        <tr><th rowspan="2">mm²</th><th colspan="3">Current Rating (A)</th><th colspan="3">Voltage Drop (mV/A/m)</th></tr>
+        <tr><th>Ground</th><th>Ducts</th><th>Air</th><th>Ground</th><th>Ducts</th><th>Air</th></tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
+// ============================================================
+//  CURRENT CALCULATOR
+// ============================================================
+function toggleCurPhase() {
+  const ph = document.getElementById('cur-phase').value;
+  document.getElementById('cur-volt').value = ph==='1'?'220':'380';
+}
+
+function calcCurrent() {
+  const type  = document.getElementById('cur-type').value;
+  const ph    = parseInt(document.getElementById('cur-phase').value);
+  const unit  = document.getElementById('cur-unit').value;
+  const power = parseFloat(document.getElementById('cur-power').value);
+  const pf    = parseFloat(document.getElementById('cur-pf').value);
+  const eff   = parseFloat(document.getElementById('cur-eff').value)/100;
+  let volt    = parseFloat(document.getElementById('cur-volt').value);
+
+  if (isNaN(power)||power<=0) return;
+
+  // Convert to watts
+  let Pw;
+  switch(unit) {
+    case 'kw':  Pw = power*1000; break;
+    case 'kva': Pw = power*1000*pf; break;
+    case 'hp':  Pw = power*745.7; break;
+    case 'w':   Pw = power; break;
+    default: Pw = power*1000;
+  }
+
+  const kva = Pw/pf/1000;
+  const kvar = kva * Math.sin(Math.acos(pf));
+
+  // Phase current
+  let Iph, Iline;
+  if (ph===1) {
+    Iline = Pw / (volt * pf);
+    Iph = Iline;
+    if (type==='motor') { Iline /= eff; Iph = Iline; }
+  } else {
+    Iline = Pw / (Math.sqrt(3) * volt * pf);
+    Iph   = Iline; // in balanced 3ph star, Iphase = Iline
+    if (type==='motor') { Iline /= eff; Iph = Iline; }
+  }
+
+  const Istart = type==='motor' ? Iline * 6 : null; // DOL starting current
+
+  const typeNames = {load:'الحمل الكهربائي',transformer:'المحولة',generator:'المولدة',motor:'المحرك'};
+
+  document.getElementById('current-result').innerHTML = `
+    <div class="result-box success">
+      <div style="margin-bottom:10px">
+        <span class="${ph===1?'phase-badge ph-1':'phase-badge ph-3'}">${ph===1?'⚡ أحادي الطور':'⚡⚡⚡ ثلاثي الطور'} — ${volt}V</span>
+        &nbsp;
+        <span class="info-pill ip-gold">${typeNames[type]}</span>
+      </div>
+      <div class="result-grid">
+        <div class="result-item hi"><div class="r-label">تيار الخط (Line Current)</div><div class="r-val">${Iline.toFixed(2)}</div><div class="r-unit">أمبير</div></div>
+        ${ph===3?`<div class="result-item hi2"><div class="r-label">تيار الفيز (Phase Current)</div><div class="r-val gold">${Iph.toFixed(2)}</div><div class="r-unit">أمبير</div></div>`:''}
+        <div class="result-item hi3"><div class="r-label">القدرة الظاهرية S</div><div class="r-val green">${kva.toFixed(2)}</div><div class="r-unit">kVA</div></div>
+        <div class="result-item hi5"><div class="r-label">القدرة التفاعلية Q</div><div class="r-val purple">${kvar.toFixed(2)}</div><div class="r-unit">kVAR</div></div>
+        <div class="result-item hi2"><div class="r-label">القدرة الفعلية P</div><div class="r-val gold">${(Pw/1000).toFixed(2)}</div><div class="r-unit">kW</div></div>
+        ${Istart?`<div class="result-item hi4"><div class="r-label">تيار البدء (DOL)</div><div class="r-val red">${Istart.toFixed(1)}</div><div class="r-unit">أمبير — × 6</div></div>`:''}
+      </div>
+      <div class="result-note">
+        ${ph===3?`<strong>الفرمولا:</strong> I = P / (√3 × V × Cosφ) = ${(Pw/1000).toFixed(2)}kW / (1.732 × ${volt} × ${pf}) = <span class="rec">${Iline.toFixed(2)} A</span>`
+               :`<strong>الفرمولا:</strong> I = P / (V × Cosφ) = ${(Pw/1000).toFixed(2)}kW / (${volt} × ${pf}) = <span class="rec">${Iline.toFixed(2)} A</span>`}
+        <br><strong>للقاطع:</strong> اختر قاطع بتيار ≥ ${(Iline*1.25).toFixed(0)} A (معامل أمان 125%)
+      </div>
+    </div>`;
+}
+
+function clearCurrent() {
+  document.getElementById('cur-power').value='';
+  document.getElementById('current-result').innerHTML='';
+}
+
+// Quick table
+function renderQuickTable() {
+  const loads = [
+    ['مصباح LED 10W','10W',0.05,0.02,'—'],
+    ['ثلاجة منزلية','150W',0.86,0.24,'تيار بدء مرتفع'],
+    ['مكيف 1 حصان','746W',4.0,1.3,'معامل قدرة 0.85'],
+    ['مكيف 2 حصان','1492W',8.0,2.6,''],
+    ['مكيف 3 حصان','2238W',12.0,3.9,''],
+    ['سخان ماء 2kW','2000W',10.8,3.1,'حمل مقاومي pf=0.99'],
+    ['فرن كهربائي','2200W',11.8,3.4,'حمل مقاومي'],
+    ['غسالة ملابس','2000W',10.8,3.1,''],
+    ['مضخة 0.5 HP','373W',2.1,0.7,''],
+    ['مضخة 1 HP','746W',4.0,1.3,''],
+    ['محولة 25 kVA','25kVA',136,38,''],
+    ['محولة 50 kVA','50kVA',272,76,''],
+    ['محولة 100 kVA','100kVA',545,152,''],
+    ['محولة 250 kVA','250kVA',1363,379,''],
+    ['مولدة 15 kVA','15kVA',82,23,''],
+    ['مولدة 30 kVA','30kVA',163,45,''],
+    ['مولدة 100 kVA','100kVA',545,152,''],
+  ];
+  document.getElementById('quick-table').innerHTML = loads.map(r=>`
+    <tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td style="font-size:0.72rem;color:var(--muted)">${r[4]}</td></tr>
+  `).join('');
+}
+
+// ============================================================
+//  BUSBAR CALCULATOR — مبني على جدول الشركة المصنعة الحقيقي
+// ============================================================
+// جدول نحاس: [سماكة T mm, عرض W mm, تيار أساسي A]
+const BB_MFR_TABLE = [
+  {t:4,  w:12,  amp:96},
+  {t:3,  w:20,  amp:120},
+  {t:4,  w:16,  amp:128},
+  {t:3,  w:25,  amp:150},
+  {t:5,  w:20,  amp:200},
+  {t:5,  w:25,  amp:250},
+  {t:5,  w:30,  amp:300},
+  {t:8,  w:20,  amp:320},
+  {t:5,  w:40,  amp:400},
+  {t:10, w:20,  amp:400},
+  {t:7,  w:30,  amp:420},
+  {t:5,  w:50,  amp:500},
+  {t:5,  w:60,  amp:600},
+  {t:10, w:30,  amp:600},
+  {t:10, w:40,  amp:800},
+  {t:5,  w:100, amp:1000},
+  {t:10, w:50,  amp:1000},
+  {t:10, w:60,  amp:1200},
+  {t:10, w:80,  amp:1600},
+  {t:10, w:100, amp:2000},
+  {t:10, w:120, amp:2400},
+];
+
+function calcBusbar() {
+  const mat   = document.getElementById('bb-mat').value;
+  const W     = parseFloat(document.getElementById('bb-w').value);
+  const T     = parseFloat(document.getElementById('bb-t').value);
+  const nbars = parseInt(document.getElementById('bb-bars').value);
+  const mount = document.getElementById('bb-mount').value;
+  const temp  = parseInt(document.getElementById('bb-temp').value);
+
+  if (isNaN(W)||isNaN(T)||W<=0||T<=0) return;
+
+  const A     = W * T;
+  const perim = 2*(W+T);
+
+  // --- إيجاد التيار الأساسي من الجدول ---
+  // ابحث عن تطابق تام أولاً
+  let exactMatch = BB_MFR_TABLE.find(r => r.w===W && r.t===T);
+  let Ibase, matchNote;
+
+  if (exactMatch) {
+    Ibase = mat==='al' ? exactMatch.amp * 0.61 : exactMatch.amp;
+    matchNote = `<span class="rec">✓ تطابق تام مع جدول الشركة المصنعة: ${T}×${W} = ${exactMatch.amp}A</span>`;
+  } else {
+    // استيفاء خطي بناءً على المساحة المقطعية من الجدول
+    const sorted = [...BB_MFR_TABLE].sort((a,b)=>(a.w*a.t)-(b.w*b.t));
+    const lower  = [...sorted].reverse().find(r=>(r.w*r.t)<=A);
+    const upper  = sorted.find(r=>(r.w*r.t)>=A);
+    if (lower && upper && lower!==upper) {
+      const aL=lower.w*lower.t, aU=upper.w*upper.t;
+      const ratio=(A-aL)/(aU-aL);
+      Ibase = lower.amp + ratio*(upper.amp-lower.amp);
+    } else if (lower) {
+      Ibase = lower.amp * Math.pow(A/(lower.w*lower.t), 0.6);
+    } else if (upper) {
+      Ibase = upper.amp * Math.pow(A/(upper.w*upper.t), 0.6);
+    } else {
+      Ibase = 1.6 * Math.pow(A, 0.65);
+    }
+    if (mat==='al') Ibase *= 0.61;
+    const nearRow = sorted.reduce((p,c)=>Math.abs(c.w*c.t-A)<Math.abs(p.w*p.t-A)?c:p);
+    matchNote = `<span style="color:var(--gold)">⚠ لا يوجد في الجدول — تم الاستيفاء من أقرب قياس (${nearRow.t}×${nearRow.w} = ${nearRow.amp}A)</span>`;
+  }
+
+  // --- معاملات التصحيح ---
+  const mFactors = {flat_edge:1.0, flat_face:0.85, vertical:1.05};
+  const mf = mFactors[mount]||1.0;
+
+  const maxConTemp = mat==='cu'?90:80;
+  const deltaRef   = maxConTemp - 35; // مرجع العراق
+  const delta      = maxConTemp - temp;
+  const tf         = delta>0 ? Math.sqrt(delta/deltaRef) : 0.5;
+
+  // معامل الشرائح المتعددة (تدهور التبريد)
+  const barFactors = {1:1.0, 2:1.73, 3:2.35, 4:2.93};
+  const bf = barFactors[Math.min(nbars,4)]||1.0;
+
+  const IbaseCorr   = Ibase * mf * tf;          // شريحة واحدة مصححة
+  const Itotal      = Ibase * mf * tf * bf;      // كل الشرائح
+
+  // تحديث الشكل البصري
+  const wScale = Math.min(Math.max(W/8, 40), 200);
+  const tScale = Math.min(Math.max(T*4, 8), 50);
+  document.getElementById('bb-rect').style.width  = wScale+'px';
+  document.getElementById('bb-rect').style.height = tScale+'px';
+  document.getElementById('bb-rect').textContent  = `${T}×${W}`;
+
+  // إيجاد أقرب قياس قياسي أعلى للتوصية
+  const sortedByAmp = [...BB_MFR_TABLE].sort((a,b)=>a.amp-b.amp);
+  const recommended = sortedByAmp.find(r=>r.amp >= Itotal);
+
+  document.getElementById('busbar-result').innerHTML = `
+    <div class="result-box success">
+      <div style="margin-bottom:12px">${matchNote}</div>
+      <div class="result-grid">
+        <div class="result-item hi2">
+          <div class="r-label">تيار الشريحة الواحدة (أساسي)</div>
+          <div class="r-val gold">${Ibase.toFixed(0)}</div>
+          <div class="r-unit">أمبير — ${mat==='cu'?'نحاس':'ألومنيوم'}</div>
+        </div>
+        <div class="result-item hi">
+          <div class="r-label">تيار شريحة واحدة (مصحح)</div>
+          <div class="r-val">${IbaseCorr.toFixed(0)}</div>
+          <div class="r-unit">أمبير @ ${temp}°C</div>
+        </div>
+        <div class="result-item hi3">
+          <div class="r-label">التحمل الكلي (${nbars} شريحة/فيز)</div>
+          <div class="r-val green">${Itotal.toFixed(0)}</div>
+          <div class="r-unit">أمبير</div>
+        </div>
+        <div class="result-item hi5">
+          <div class="r-label">المساحة المقطعية</div>
+          <div class="r-val purple">${A}</div>
+          <div class="r-unit">mm²</div>
+        </div>
+        <div class="result-item hi2">
+          <div class="r-label">معامل الحرارة</div>
+          <div class="r-val gold">${tf.toFixed(3)}</div>
+          <div class="r-unit">@ ${temp}°C (مرجع العراق 35°C)</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">الكثافة التيارية</div>
+          <div class="r-val">${(Itotal/A).toFixed(2)}</div>
+          <div class="r-unit">A/mm²</div>
+        </div>
+      </div>
+      <div class="result-note">
+        <strong>طريقة التركيب:</strong> ${mount==='flat_edge'?'مسطحة على الحافة — أفضل تبريد':mount==='flat_face'?'مسطحة على الوجه — تبريد أقل 15%':'رأسية — تبريد طبيعي جيد +5%'}<br>
+        <strong>عدد الشرائح:</strong> ${nbars} شريحة/فيز — معامل التعدد: ×${bf}<br>
+        ${recommended?`<span class="rec">✓ أقرب قياس قياسي يغطي الحمل: <strong>${recommended.t}×${recommended.w} mm = ${recommended.amp}A</strong></span>`:''}
+        <br><strong>للنظام الثلاثي الكامل:</strong> 3 فيز + نيوترال × ${nbars} شريحة = ${nbars*4} شريحة إجمالاً<br>
+        <strong>المصدر:</strong> جدول Busbar Sizes المعتمد — نحاس ETP Grade
+      </div>
+    </div>`;
+}
+
+function clearBusbar() {
+  document.getElementById('bb-w').value='';
+  document.getElementById('bb-t').value='';
+  document.getElementById('busbar-result').innerHTML='';
+  document.getElementById('bb-rect').style.width='80px';
+  document.getElementById('bb-rect').style.height='20px';
+  document.getElementById('bb-rect').textContent='—';
+}
+
+function renderBBStdTable() {
+  // بيانات حقيقية من جدول Busbar Sizes المعتمد
+  const std = [
+    ['4×12',   48,   96,  'دوائر صغيرة / إضاءة'],
+    ['3×20',   60,  120,  'لوحات فرعية صغيرة'],
+    ['4×16',   64,  128,  'لوحات فرعية'],
+    ['3×25',   75,  150,  'لوحات توزيع صغيرة'],
+    ['5×20',  100,  200,  'لوحات توزيع متوسطة'],
+    ['5×25',  125,  250,  'لوحات رئيسية صغيرة'],
+    ['5×30',  150,  300,  'لوحات رئيسية'],
+    ['8×20',  160,  320,  'تغذية فرعية'],
+    ['5×40',  200,  400,  'لوحات رئيسية متوسطة'],
+    ['10×20', 200,  400,  'لوحات رئيسية متوسطة'],
+    ['7×30',  210,  420,  'تغذية رئيسية'],
+    ['5×50',  250,  500,  'لوحات رئيسية كبيرة'],
+    ['5×60',  300,  600,  'تغذية رئيسية كبيرة'],
+    ['10×30', 300,  600,  'تغذية رئيسية كبيرة'],
+    ['10×40', 400,  800,  'مبانٍ تجارية / صناعية'],
+    ['5×100', 500, 1000,  'مصانع صغيرة'],
+    ['10×50', 500, 1000,  'مصانع صغيرة'],
+    ['10×60', 600, 1200,  'مصانع متوسطة'],
+    ['10×80', 800, 1600,  'مصانع كبيرة'],
+    ['10×100',1000, 2000, 'مستشفيات / محطات تحويل'],
+    ['10×120',1200, 2400, 'أحمال ثقيلة جداً'],
+  ];
+  document.getElementById('bb-std-table').innerHTML = std.map(r=>`
+    <tr><td><strong style="color:var(--gold)">${r[0]}</strong></td><td>${r[1]}</td><td><strong style="color:var(--cyan)">${r[2]}</strong></td><td style="font-size:0.72rem;color:var(--muted)">${r[3]}</td></tr>
+  `).join('');
+}
+
+// ============================================================
+//  BREAKER CALCULATOR
+// ============================================================
+function selBreaker(type) {
+  selectedBreakerType = type;
+  document.querySelectorAll('.br-type').forEach(b=>b.classList.remove('active'));
+  document.getElementById('brt-'+type).classList.add('active');
+  document.getElementById('br-rcd-f').style.display = type==='rcd'?'':'none';
+}
+
+function toggleBrSrc() {
+  const src = document.getElementById('br-src').value;
+  document.getElementById('br-load-f').style.display = src==='load'?'':'none';
+  document.getElementById('br-cur-f').style.display = src==='current'?'':'none';
+  document.getElementById('br-cab-f').style.display = src==='cable'?'':'none';
+}
+
+// ============================================================
+//  أحجام القواطع الحقيقية المتوفرة بالسوق العراقي
+//  المصدر: كتالوجات Schneider / ABB / Siemens الرسمية
+// ============================================================
+
+// MCB — Schneider Acti9/Easy9 | ABB S200 | Siemens 5SL
+// الأحجام المتوفرة فعلاً: 1,2,4,6,10,16,20,25,32,40,50,63,80,100,125 A
+const MCB_SIZES = [1, 2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125];
+
+// MCB بالتفصيل مع الماركة والسيريز
+const MCB_CATALOG = {
+  schneider: { series:'Acti9 iC60 / Easy9', sizes:[1,2,4,6,10,16,20,25,32,40,50,63,80,100,125], kA:6 },
+  abb:       { series:'S200 / S200M',       sizes:[1,2,4,6,10,16,20,25,32,40,50,63,80,100,125], kA:6 },
+  siemens:   { series:'5SL / 5SP',          sizes:[1,2,4,6,10,16,20,25,32,40,50,63,80,100,125], kA:6 },
+};
+
+// MCCB — Schneider EasyPact/PowerPact | ABB Tmax XT | Siemens 3VA
+// الأحجام المتوفرة فعلاً في السوق العراقي
+const MCCB_SIZES = [16, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000, 1250, 1600];
+
+const MCCB_CATALOG = {
+  schneider: {
+    series: 'EasyPact EZC / PowerPact',
+    frames: [
+      { name:'EZC100',  max:100,  kA:15,  sizes:[16,25,32,40,50,63,80,100] },
+      { name:'EZC250',  max:250,  kA:25,  sizes:[125,160,200,250] },
+      { name:'NSX400',  max:400,  kA:36,  sizes:[320,400] },
+      { name:'NSX630',  max:630,  kA:36,  sizes:[500,630] },
+      { name:'NS800',   max:800,  kA:50,  sizes:[800] },
+      { name:'NS1000',  max:1000, kA:50,  sizes:[1000] },
+      { name:'NS1250',  max:1250, kA:50,  sizes:[1250] },
+      { name:'NS1600',  max:1600, kA:50,  sizes:[1600] },
+    ]
+  },
+  abb: {
+    series: 'Tmax XT / SACE Tmax',
+    frames: [
+      { name:'XT1',   max:160,  kA:16,  sizes:[16,25,32,40,50,63,80,100,125,160] },
+      { name:'XT2',   max:160,  kA:25,  sizes:[16,25,32,40,50,63,80,100,125,160] },
+      { name:'XT4',   max:250,  kA:36,  sizes:[100,125,160,200,250] },
+      { name:'XT5',   max:630,  kA:50,  sizes:[320,400,500,630] },
+      { name:'XT6',   max:800,  kA:65,  sizes:[630,800] },
+      { name:'XT7',   max:1600, kA:85,  sizes:[800,1000,1250,1600] },
+    ]
+  },
+  siemens: {
+    series: '3VA / 3VL',
+    frames: [
+      { name:'3VA1',  max:160,  kA:16,  sizes:[16,25,32,40,50,63,80,100,125,160] },
+      { name:'3VA2',  max:250,  kA:25,  sizes:[100,125,160,200,250] },
+      { name:'3VL2',  max:400,  kA:36,  sizes:[250,320,400] },
+      { name:'3VL3',  max:630,  kA:50,  sizes:[400,500,630] },
+      { name:'3VL4',  max:1000, kA:65,  sizes:[630,800,1000] },
+      { name:'3VL5',  max:1600, kA:65,  sizes:[1000,1250,1600] },
+    ]
+  },
+};
+
+// ACB — Schneider MasterPact | ABB Emax2 | Siemens 3WL
+const ACB_SIZES = [630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300];
+
+const ACB_CATALOG = {
+  schneider: { series:'MasterPact MTZ / NW',  sizes:[630,800,1000,1250,1600,2000,2500,3200,4000,5000,6300], kA:66 },
+  abb:       { series:'Emax2 E1.2–E6.2',      sizes:[630,800,1000,1250,1600,2000,2500,3200,4000,5000,6300], kA:85 },
+  siemens:   { series:'3WL / SENTRON',         sizes:[630,800,1000,1250,1600,2000,2500,3200,4000,5000,6300], kA:85 },
+};
+
+// RCD/RCCB — Schneider Acti9 iID | ABB F200 | Siemens 5SV
+const RCD_SIZES = [16, 25, 32, 40, 63, 80, 100, 125];
+
+const RCD_CATALOG = {
+  schneider: { series:'Acti9 iID / iRCD',  sizes:[16,25,32,40,63,80,100,125] },
+  abb:       { series:'F200 / FH200',       sizes:[16,25,32,40,63,80,100,125] },
+  siemens:   { series:'5SV3 / 5SV4',        sizes:[16,25,32,40,63,80,100,125] },
+};
+
+// Cable ampacity for breaker check (Cu, PVC, conduit)
+const CABLE_AMP_CU = {1.5:13.5,2.5:18,4:24,6:31,10:43,16:57,25:76,35:94,50:113,70:141,95:169,120:194,150:222,185:254,240:298,300:340};
+
+function calcBreaker() {
+  const src   = document.getElementById('br-src').value;
+  const ph    = parseInt(document.getElementById('br-phase').value);
+  const pf    = parseFloat(document.getElementById('br-pf').value);
+  const type  = selectedBreakerType;
+
+  let Ib = 0;
+  let cableAmp = null;
+
+  if (src==='load') {
+    const kw = parseFloat(document.getElementById('br-kw').value);
+    if (isNaN(kw)||kw<=0) return;
+    const v = ph===1?220:380;
+    Ib = ph===1 ? kw*1000/(v*pf) : kw*1000/(Math.sqrt(3)*v*pf);
+  } else if (src==='current') {
+    Ib = parseFloat(document.getElementById('br-amp').value);
+    if (isNaN(Ib)||Ib<=0) return;
+  } else {
+    const cs = parseFloat(document.getElementById('br-cs').value);
+    cableAmp = CABLE_AMP_CU[cs] || cs;
+    Ib = cableAmp;
+  }
+
+  // Design current with 25% safety margin
+  const In_min = Ib * 1.25;
+  const In_cable_max = cableAmp ? cableAmp * 1.0 : null;
+
+  // Select sizes array
+  let sizeArr;
+  switch(type) {
+    case 'mcb':  sizeArr = MCB_SIZES; break;
+    case 'mccb': sizeArr = MCCB_SIZES; break;
+    case 'acb':  sizeArr = ACB_SIZES; break;
+    case 'rcd':  sizeArr = RCD_SIZES; break;
+    default:     sizeArr = MCB_SIZES;
+  }
+
+  let selected = sizeArr.find(s => s >= In_min);
+  if (!selected) selected = sizeArr[sizeArr.length-1];
+
+  // Breaking capacity
+  let kaic = '6 kA';
+  if      (selected > 1000) kaic = '65 kA';
+  else if (selected > 630)  kaic = '50 kA';
+  else if (selected > 400)  kaic = '36 kA';
+  else if (selected > 160)  kaic = '25 kA';
+  else if (selected > 100)  kaic = '15 kA';
+  else if (selected > 63)   kaic = '10 kA';
+  else if (selected > 32)   kaic = '10 kA';
+
+  // Poles
+  const poles = ph===1 ? (type==='rcd'?'2P':'1P أو 2P') : (type==='rcd'?'4P':'3P أو 4P');
+
+  // MCB curve
+  let curve = '';
+  if (type==='mcb') {
+    if (Ib < 20) curve = 'B — إضاءة، دوائر منزلية خفيفة';
+    else if (Ib < 60) curve = 'C — أحمال عامة، محركات صغيرة (الأكثر شيوعاً)';
+    else curve = 'D — محركات كبيرة، أحمال تيار بدء مرتفع';
+  }
+
+  const rcdIdn = type==='rcd' ? document.getElementById('br-idn').value : null;
+
+  // Build brand rows
+  function getBrandRows() {
+    if (type==='mcb') {
+      return Object.entries(MCB_CATALOG).map(([brand, cat]) => {
+        const sz = cat.sizes.find(s=>s>=In_min) || cat.sizes[cat.sizes.length-1];
+        return `<tr><td><strong style="color:var(--gold)">${brand.charAt(0).toUpperCase()+brand.slice(1)}</strong></td>
+          <td>${cat.series}</td><td><strong style="color:var(--cyan)">${sz} A</strong></td>
+          <td>${cat.kA} kA</td><td style="font-size:0.72rem;color:var(--muted)">${poles}</td></tr>`;
+      }).join('');
+    } else if (type==='mccb') {
+      return Object.entries(MCCB_CATALOG).map(([brand, cat]) => {
+        const frame = cat.frames.find(f=>f.sizes.includes(selected)) ||
+                      cat.frames.find(f=>f.max>=selected) ||
+                      cat.frames[cat.frames.length-1];
+        const sz = frame.sizes.find(s=>s>=In_min) || frame.sizes[frame.sizes.length-1];
+        return `<tr><td><strong style="color:var(--gold)">${brand.charAt(0).toUpperCase()+brand.slice(1)}</strong></td>
+          <td>${cat.series}</td><td style="color:var(--gold);font-weight:700">${frame.name}</td>
+          <td><strong style="color:var(--cyan)">${sz} A</strong></td>
+          <td>${frame.kA} kA</td></tr>`;
+      }).join('');
+    } else if (type==='acb') {
+      return Object.entries(ACB_CATALOG).map(([brand, cat]) => {
+        const sz = cat.sizes.find(s=>s>=In_min) || cat.sizes[cat.sizes.length-1];
+        return `<tr><td><strong style="color:var(--gold)">${brand.charAt(0).toUpperCase()+brand.slice(1)}</strong></td>
+          <td>${cat.series}</td><td><strong style="color:var(--cyan)">${sz} A</strong></td>
+          <td>${cat.kA} kA</td><td style="font-size:0.72rem;color:var(--muted)">${poles}</td></tr>`;
+      }).join('');
+    } else {
+      return Object.entries(RCD_CATALOG).map(([brand, cat]) => {
+        const sz = cat.sizes.find(s=>s>=In_min) || cat.sizes[cat.sizes.length-1];
+        return `<tr><td><strong style="color:var(--gold)">${brand.charAt(0).toUpperCase()+brand.slice(1)}</strong></td>
+          <td>${cat.series}</td><td><strong style="color:var(--cyan)">${sz} A</strong></td>
+          <td>${rcdIdn} mA</td><td style="font-size:0.72rem;color:var(--muted)">${poles}</td></tr>`;
+      }).join('');
+    }
+  }
+
+  const brandHeader = type==='mccb'
+    ? '<tr><th>الماركة</th><th>السيريز</th><th>الفريم</th><th>الحجم</th><th>قدرة القطع</th></tr>'
+    : '<tr><th>الماركة</th><th>السيريز</th><th>الحجم</th><th>قدرة القطع</th><th>الأقطاب</th></tr>';
+
+  document.getElementById('breaker-result').innerHTML = `
+    <div class="result-box success">
+      <div class="result-grid">
+        <div class="result-item hi4"><div class="r-label">نوع القاطع</div><div class="r-val red">${type.toUpperCase()}</div><div class="r-unit">${poles}</div></div>
+        <div class="result-item hi2"><div class="r-label">الحجم المختار (In)</div><div class="r-val gold">${selected}</div><div class="r-unit">أمبير</div></div>
+        <div class="result-item hi"><div class="r-label">تيار التصميم (Ib)</div><div class="r-val">${Ib.toFixed(1)}</div><div class="r-unit">أمبير</div></div>
+        <div class="result-item hi3"><div class="r-label">قدرة القطع المقترحة</div><div class="r-val green">${kaic}</div><div class="r-unit">Icn minimum</div></div>
+        ${type==='mcb'?`<div class="result-item hi5"><div class="r-label">منحنى التشغيل</div><div class="r-val purple" style="font-size:1.1rem">${curve.split('—')[0].trim()}</div><div class="r-unit">${(curve.split('—')[1]||'').trim()}</div></div>`:''}
+        ${rcdIdn?`<div class="result-item hi4"><div class="r-label">تيار التسرب (Idn)</div><div class="r-val red">${rcdIdn}</div><div class="r-unit">mA</div></div>`:''}
+      </div>
+      <hr class="div">
+      <p class="section-title">🏭 المنتجات المتوفرة لدى الوكلاء في العراق</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>${brandHeader}</thead>
+          <tbody>${getBrandRows()}</tbody>
+        </table>
+      </div>
+      <div class="result-note" style="margin-top:12px">
+        <strong>معادلة الاختيار (IEC 60364-4-43):</strong> Ib ≤ In ≤ Iz &nbsp;|&nbsp;
+        ${Ib.toFixed(1)} A ≤ <span class="rec">${selected} A</span><br>
+        <strong>الجهد الاسمي:</strong> ${ph===1?'240V AC':'415V AC'} — مناسب للشبكة العراقية 220/380V<br>
+        <strong>المعيار:</strong> ${type==='mcb'?'IEC 60898-1':type==='mccb'?'IEC 60947-2':type==='acb'?'IEC 60947-2':'IEC 61008-1'}
+        ${type==='rcd'?`<br><span class="rec">✓ RCD ${rcdIdn}mA — حماية من الصعق الكهربائي وفق IEC 60364-4-41</span>`:''}
+      </div>
+    </div>`;
+}
+
+function clearBreaker() {
+  document.getElementById('br-kw').value='';
+  document.getElementById('br-amp').value='';
+  document.getElementById('breaker-result').innerHTML='';
+}
+
+// ============================================================
+//  TAB SWITCHING
+// ============================================================
+function goTab(name) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+renderAppliances();
+renderQuickTable();
+renderBBStdTable();
+showDucabTable('t23');
+
+// ============================================================
+//  PWA — Install Prompt
+// ============================================================
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallBanner();
+});
+
+function showInstallBanner() {
+  const banner = document.getElementById('install-banner');
+  if (banner) banner.style.display = 'flex';
+}
+
+function installApp() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(choice => {
+    if (choice.outcome === 'accepted') {
+      document.getElementById('install-banner').style.display = 'none';
+    }
+    deferredPrompt = null;
+  });
+}
+
+function closeBanner() {
+  document.getElementById('install-banner').style.display = 'none';
+}
+
+// ── Service Worker ──
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', {scope: './'})
+    .then(() => console.log('SW ok'))
+    .catch(e => console.log('SW err:', e));
+}
+</script>
+
+<!-- Install Banner -->
+<div id="install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:linear-gradient(135deg,#141720,#0f1118);
+  border-top:2px solid #00BFFF;
+  padding:14px 18px;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 -4px 20px rgba(0,191,255,0.3);">
+  <span style="font-size:1.8rem">⚡</span>
+  <div style="flex:1;font-family:'Cairo',sans-serif">
+    <div style="font-size:0.85rem;font-weight:800;color:#00BFFF">ثبّت التطبيق</div>
+    <div style="font-size:0.72rem;color:#5a7a99">الحسابات الكهربائية الهندسية — ENG. Murtadha Ahmed</div>
+  </div>
+  <button onclick="installApp()" style="padding:10px 18px;background:linear-gradient(135deg,#FFD700,#FFA500);
+    border:none;border-radius:10px;color:#0A0A0F;font-family:'Cairo',sans-serif;
+    font-size:0.82rem;font-weight:800;cursor:pointer;white-space:nowrap">
+    تثبيت ⬇
+  </button>
+  <button onclick="closeBanner()" style="width:30px;height:30px;background:transparent;
+    border:1px solid #1e2535;border-radius:8px;color:#5a7a99;cursor:pointer;font-size:1rem">
+    ✕
+  </button>
+</div>
+</body>
+</html>
